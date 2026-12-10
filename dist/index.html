@@ -1,588 +1,193 @@
 <!DOCTYPE html>
+
 <html lang="de">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NovaMind Studio — Offline-KI und Hardware-Integrität</title>
-<meta name="description" content="Swiss Deep-Tech Studio. Offline-KI und hardware-nahe Integritätsarchitektur. Niedergösgen, Schweiz.">
-<meta name="color-scheme" content="dark">
-<meta property="og:title" content="NovaMind Studios">
-<meta property="og:description" content="Swiss Deep-Tech Studio. Offline-KI und hardware-nahe Integritätsarchitektur.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://txpkev.github.io/NOVAMINDSTUDIO">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap">
-
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="dark" name="color-scheme"/><meta content="#080b0d" name="theme-color"/>
+<title>NovaMind Studio — AriNet &amp; Guardian</title><meta content="Schweizer Deep-Tech-Entwicklung: AriNet Offline-KI-Runtime, Edge Computing und Guardian Hardware-Integrität." name="description"/><meta content="NovaMind Studio — AriNet &amp; Guardian" property="og:title"/><meta content="Lokale KI. Kontrollierbare Ausführung. Hardware-Integrität." property="og:description"/><meta content="website" property="og:type"/><meta content="https://txpkev.github.io/novamindstudio/" property="og:url"/>
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}body{margin:0;background:#080b0d;color:#edf0f1;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}button,a{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible{outline:2px solid #6ce3ed;outline-offset:5px}button{cursor:pointer}img{max-width:100%;display:block}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.12}h1{font-size:clamp(46px,6.05vw,88px);font-weight:450;letter-spacing:-.065em}h2{font-size:clamp(34px,4.2vw,62px);font-weight:430;letter-spacing:-.052em;max-width:850px}h3{font-size:clamp(21px,2vw,29px);font-weight:550;letter-spacing:-.028em}p{color:#aebbc1;max-width:72ch}strong{color:#e9f1f3}.lang{display:none}body[data-lang=de] .lang-de,body[data-lang=en] .lang-en,body[data-lang=fr] .lang-fr{display:inline}.wrap{width:min(1280px,calc(100% - 112px));margin:auto}.mono,.eyebrow,.state,.capture-caption,.part-top,.use-top,.techline,.figure-label,.display-bar,.display-footer,.capture-index{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-size:11px;letter-spacing:.09em;text-transform:uppercase}.eyebrow{color:#6cdae3;display:flex;align-items:center;gap:11px;margin-bottom:23px}.index{color:#6f858e}.rule{width:30px;height:1px;background:#48626b}.arrow{font-size:17px;line-height:1;margin-left:15px}.skip{position:absolute;left:12px;top:-100px;background:white;color:#000;padding:10px;z-index:100}.skip:focus{top:12px}.site-header{position:sticky;top:0;z-index:20;background:#080b0ded;border-bottom:1px solid #263039;backdrop-filter:blur(18px)}.head{height:74px;display:flex;align-items:center;gap:30px;justify-content:space-between}.brand{display:flex;gap:12px;align-items:center;white-space:nowrap}.brand-mark{width:29px;height:29px;position:relative;display:flex;align-items:center;justify-content:center;white-space:nowrap;line-height:1;border:1px solid #9eafb6;border-radius:3px;font-family:monospace;font-weight:700;font-size:14px;letter-spacing:-.12em;transform:skew(-8deg)}.brand-mark span{color:#6cdae3}.brand-name{font-size:12px;font-weight:650;letter-spacing:.16em}.main-nav{display:flex;gap:23px;align-items:center;font-size:12px;color:#aebbc1}.main-nav a:hover,.footer a:hover{color:#6cdae3}.lang-switch{display:flex;gap:3px;padding-left:8px;border-left:1px solid #29333b}.lang-switch button{border:0;background:none;color:#9aabb3;font:11px ui-monospace,monospace;letter-spacing:.06em;padding:9px 8px}.lang-switch button.active{color:#6ce3ed;border-bottom:1px solid #6ce3ed}.head-right{display:flex;gap:15px;align-items:center}.head-contact{font-size:12px;color:#e6edef;white-space:nowrap}.nav-toggle{display:none;border:1px solid #46535b;background:#131a1d;padding:7px 10px;font-size:12px}.hero{position:relative;overflow:hidden;isolation:isolate;border-bottom:1px solid #26343a;min-height:min(760px,calc(100svh - 74px));display:flex;align-items:center}.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:url('assets/bg-circuit.jpg') center 55%/cover no-repeat;opacity:.60}.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#080b0d 1%,#080b0de8 36%,#080b0d55 100%),linear-gradient(0deg,#080b0d 0%,transparent 50%)}.hero-grid{display:grid;grid-template-columns:1.07fr 1fr;gap:30px;align-items:center;padding-top:78px;padding-bottom:78px}.hero-copy{position:relative;z-index:1}.hero .eyebrow{color:#c1cbd0}.swiss{display:inline-block;width:17px;height:17px;background:#d82f36;position:relative;flex:none;border-radius:1px}.swiss:before,.swiss:after{content:"";position:absolute;background:#fff;left:7px;top:4px;width:3px;height:9px}.swiss:after{left:4px;top:7px;width:9px;height:3px}.hero h1{max-width:740px}.hero-lead{font-size:clamp(17px,1.6vw,21px);line-height:1.6;margin-top:26px;color:#c4cfd3;max-width:560px}.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:34px}.btn{display:inline-flex;align-items:center;justify-content:space-between;min-height:48px;padding:12px 20px;border:1px solid #a4b2b7;font-size:14px;font-weight:550;transition:background .18s,color .18s}.btn.primary{background:#d9f7f8;color:#0c2229;border-color:#d9f7f8}.btn.primary:hover{background:#6ce3ed;border-color:#6ce3ed}.btn.secondary:hover{background:#20343b}.hero-status{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:34px;color:#a8b9bf;font-size:12px}.hero-status span{display:inline-flex;align-items:center;gap:8px}.hero-status span.lang{display:none}body[data-lang=de] .hero-status span.lang-de,body[data-lang=en] .hero-status span.lang-en,body[data-lang=fr] .hero-status span.lang-fr{display:inline}.hero-status .bullet:before{content:"";width:6px;height:6px;background:#67d6d9;border-radius:50%;display:inline-block}.hero-figure{min-width:0;position:relative;margin:0;padding:32px 0 0}.workstation{height:auto;aspect-ratio:1.45;position:relative;display:flex;align-items:flex-end;justify-content:center;padding:5% 2% 12%;gap:4%;perspective:1100px;filter:drop-shadow(0 20px 35px #0009)}.display-unit{width:78%;position:relative;align-self:flex-end}.display-frame{border:1px solid #7c969f;border-radius:5px 5px 3px 3px;background:linear-gradient(145deg,#34454c,#11191c 45%,#242e33);padding:10px 10px 9px;box-shadow:inset 0 0 0 2px #10181b,0 0 28px #4fe0f31f;transform:rotateY(-7deg)}.display-bar,.display-footer{height:22px;padding:4px 7px;display:flex;justify-content:space-between;align-items:center;font-size:clamp(6px,.7vw,9px);letter-spacing:.10em;color:#9ec7ce;background:#030708}.display-frame img{width:100%;height:auto;aspect-ratio:2.05;object-fit:cover;background:#000}.display-footer{color:#78919a}.tiny-dot{width:6px;height:6px;border-radius:50%;background:#66e0d8;box-shadow:0 0 10px #58d6dc}.display-neck{height:36px;width:14%;margin:auto;background:linear-gradient(90deg,#121c20,#3c4a50,#11181b);clip-path:polygon(24% 0,76% 0,85% 90%,100% 100%,0 100%,15% 90%)}.display-foot{height:7px;margin:auto;width:44%;background:linear-gradient(#7a8b90,#20292d);border-radius:50% 50% 3px 3px}.tower{width:16%;height:87%;position:relative;border:1px solid #687a80;border-radius:4px;background:linear-gradient(110deg,#263339,#141c20 35%,#0b1013 95%);box-shadow:inset 0 0 0 3px #1d272b,10px 6px 0 #090f12;transform:skewY(1.5deg);margin-bottom:1%}.tower-top{height:12%;border-bottom:1px solid #415259;background:#2a3539;margin:3px}.tower-light{height:50%;width:2px;background:#58cbd7;position:absolute;left:12%;top:19%;box-shadow:0 0 14px #5ce7ef80}.tower-vents{position:absolute;top:19%;left:24%;right:12%;height:54%;background:repeating-linear-gradient(0deg,#080e11 0 2px,transparent 2px 8px);border:1px solid #26353a}.tower-port{height:5px;width:22%;border:1px solid #8d9da3;margin:8px auto}.tower-logo{position:absolute;bottom:7%;width:100%;text-align:center;font:10px monospace;color:#c4d5dc}.tower-logo span{color:#62dce6}.desk-line{position:absolute;bottom:10%;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#a9bac1,transparent)}.figure-label{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #46616c;padding:12px 0;color:#a1b5bd;font-size:10px}.figure-label span:last-child{color:#6cdae3}.section{padding:104px 0;border-bottom:1px solid #253138}.section.soft{background:#0c1114}.section-head{display:flex;justify-content:space-between;align-items:end;gap:50px;margin-bottom:42px}.section-head>div:first-child{flex:1}.section-head>p{max-width:370px;font-size:15px}.intro-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}.intro-grid p{margin-top:24px;font-size:18px}.intro-side{border-left:1px solid #39525a;padding-left:32px}.intro-side h3{font-size:28px;margin-bottom:18px}.intro-side p{font-size:15px;margin-top:0}.techline{display:flex;align-items:center;gap:11px;flex-wrap:wrap;padding:23px 0 0;color:#a7bec5}.techline i{width:5px;height:5px;background:#6cdae3;border-radius:50%}.explorer{margin-top:54px;display:grid;grid-template-columns:235px minmax(0,1fr);border:1px solid #35454c;background:#05090b}.explorer-tabs{display:flex;flex-direction:column;border-right:1px solid #35454c}.explorer-tab{border:0;border-bottom:1px solid #26343b;background:#0c1216;text-align:left;padding:20px 16px;display:flex;align-items:center;gap:12px;font-size:14px;color:#b7c5cc;min-height:70px}.explorer-tab[aria-selected=true]{background:#14282e;box-shadow:inset 3px 0 #67dbe5;color:#e8f9fa}.tab-index{font:11px monospace;color:#72aab7}.tab-arrow{margin-left:auto;color:#6cdae3;font-size:20px}.explorer-tab:hover{background:#152126}.explorer-side-note{margin-top:auto;padding:20px 16px;color:#80939d;font-size:12px}.explorer-panel{min-width:0}.explorer-panel[hidden]{display:none}.capture{position:relative;overflow:hidden;aspect-ratio:2/1;background:#020405;border-bottom:1px solid #26343b;display:flex;align-items:center;justify-content:center}.capture img{height:100%;width:100%;object-fit:contain}.capture-index{position:absolute;top:12px;right:12px;background:#0b171bde;border:1px solid #344b54;padding:5px 8px;color:#c2d9df;font-size:9px}.capture-caption{display:flex;justify-content:space-between;gap:15px;padding:12px 20px;color:#8fa4ae;font-size:10px}.redaction-note{position:absolute;top:48%;left:32%;transform:translate(-50%,-50%);color:#a1bbc2;max-width:30%;text-align:center;font-size:clamp(9px,1.05vw,14px);line-height:1.35}.trio-overlay{position:absolute;left:4%;right:4%;bottom:10%;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.trio-overlay span{background:#0a1519e8;border:1px solid #405a64;text-align:center;padding:8px;font:12px monospace;color:#d0e0e4}.explorer-copy{padding:12px 28px 32px}.explorer-copy h3{font-size:28px;margin-bottom:13px}.explorer-copy p{font-size:15px}.architecture-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#35454c;border:1px solid #35454c}.trio-part{background:#0c1216;padding:27px 26px 30px;min-height:240px;--part:#69dce3}.trio-part.gold{--part:#dab979}.trio-part.green{--part:#8bc9ad}.part-top{display:flex;justify-content:space-between;color:var(--part)}.part-mark{height:100px;display:flex;align-items:center;font:38px ui-monospace,monospace;color:var(--part);letter-spacing:-.07em}.trio-part h3{font-size:24px;margin-bottom:10px}.trio-part p{font-size:14px}.flow{margin-top:30px;display:grid;grid-template-columns:1fr auto 1.15fr auto 1.3fr auto 1.15fr auto 1fr;align-items:center;gap:9px}.flow-block{border:1px solid #3a4a52;padding:17px 10px;text-align:center;font:11px monospace;line-height:1.6;color:#b2c4cb;min-height:65px;display:flex;flex-direction:column;justify-content:center}.flow-block.core{border-color:#65c8d0;color:#8de7ed;background:#14282d}.flow-arrow{color:#62c9d1}.flow-note{margin-top:13px;color:#8599a2;font-size:12px}.validation{margin-top:50px;border:1px solid #35454c;padding:28px 30px;display:grid;grid-template-columns:.95fr 1.05fr;gap:40px;background:#0a1013}.validation h3{margin:10px 0 14px}.validation p{font-size:14px}.choice-row{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.choice{padding:8px 12px;border:1px solid #3e4e57;background:#121b20;font-size:13px}.choice[aria-pressed=true]{border-color:#69dce3;color:#a0eef1;background:#123038}.test-output{border:1px solid #3f5057;padding:15px 18px;background:#070d10}.test-output .result{font-size:18px;color:#9bd9c2;font-weight:600}.test-output[data-state=hold] .result{color:#f1bb8a}.test-output p{margin-top:7px;font-size:13px}.use-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#35454c;border:1px solid #35454c}.usecase{padding:30px 26px;background:#0b1115;display:flex;flex-direction:column;min-height:335px}.use-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:36px;color:#6cdae3}.use-top span{font-size:9px;color:#899da7}.usecase h3{margin-bottom:16px;font-size:25px}.usecase p{font-size:15px;flex:1}.use-status{padding-top:24px;margin-top:22px;border-top:1px solid #25343c}.state{color:#a9bac2;font-size:10px;display:inline-flex;align-items:center;gap:7px}.state:before{content:"";width:6px;height:6px;border:1px solid #70bec5;transform:rotate(45deg)}.guard-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:70px;align-items:center}.guardian-visual{border:1px solid #3a454b;min-height:305px;background:radial-gradient(ellipse at 50% 50%,#1d2c32,#0b1013 75%);position:relative;display:grid;place-items:center;padding:20px}.guardian-visual svg{width:min(100%,330px);height:auto}.guardian-visual .figure-label{position:absolute;bottom:0;left:20px;right:20px}.guard-copy p{margin-top:20px;font-size:17px}.guard-copy .state{margin-top:22px}.road-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:50px}.road-grid p{margin-top:23px;font-size:17px}.chip-figure{background:radial-gradient(ellipse at 50% 54%,#15303960,transparent 68%);margin:0;min-width:0}.chip-art{width:100%;height:auto;display:block}.roadmap{margin-top:32px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#35454c;border:1px solid #35454c}.road-step{background:#0b1114;padding:23px 20px;min-height:123px}.road-step h3{margin:12px 0 9px;font-size:19px}.road-step .state{font-size:10px;letter-spacing:.025em}.road-step .mono{color:#6cdae3}.principles{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid #35454c;gap:1px;background:#35454c;margin-top:38px}.principle{padding:24px 20px;background:#0c1216}.principle .mono{color:#6cdae3}.principle h3{font-size:19px;margin:18px 0 12px}.principle p{font-size:13px}.studio-grid{display:grid;grid-template-columns:.72fr 1.28fr;gap:64px;align-items:start}.studio-number{font-size:clamp(78px,12vw,155px);line-height:.9;letter-spacing:-.075em;color:#e0ecef;font-weight:300}.studio-stat{border-top:1px solid #35454c;margin-top:25px;padding-top:18px;color:#8fb3be;font-size:15px}.studio-copy h3{font-size:30px;margin-bottom:17px}.studio-copy p{font-size:17px;margin:0 0 18px}.studio-copy .identity{font-size:13px;color:#a3bac2;font-family:monospace;letter-spacing:.08em;text-transform:uppercase}.contact{background:linear-gradient(115deg,#15262d,#0a1116 60%);padding:82px 0}.contact-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:end;gap:40px}.contact p{margin-top:20px}.contact-side{border-left:1px solid #40535c;padding-left:32px}.contact-side .mono{color:#9fb5bf}.contact-side .email{font-size:clamp(23px,3vw,40px);font-weight:400;letter-spacing:-.035em;color:#daeff2;display:inline-block;margin:12px 0}.contact-side .email:hover{color:#6ce3ed}.contact-side p{font-size:13px;margin-top:8px}.footer{padding:26px 0;font:11px ui-monospace,monospace;color:#899ba4}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer a{color:#adbdc4}::selection{background:#39727b;color:#fff}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.fade-in{animation:appear .35s ease-out}@keyframes appear{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:1130px){.wrap{width:calc(100% - 72px)}.main-nav{gap:13px}.head{gap:17px}.brand-name{letter-spacing:.10em}.head-contact{display:none}.principles{grid-template-columns:repeat(3,1fr)}.hero h1{font-size:clamp(45px,6vw,72px)}}
+@media(max-width:850px){.wrap{width:calc(100% - 44px)}.head{height:65px}.nav-toggle{display:block}.main-nav{display:none;position:absolute;top:65px;left:0;right:0;padding:18px 22px;background:#0b1115;border-bottom:1px solid #35454c;flex-wrap:wrap;font-size:14px;gap:20px}.main-nav.open{display:flex}.hero{min-height:0}.hero-grid{grid-template-columns:1fr;gap:20px;padding-top:70px;padding-bottom:40px}.hero:after{background:linear-gradient(180deg,#080b0dd9,#080b0d80 65%,#080b0d)}.hero-figure{max-width:620px;width:100%;margin:auto;padding-top:0}.workstation{aspect-ratio:1.65}.section{padding:74px 0}.section-head{display:block}.section-head>p{margin-top:20px;max-width:640px}.intro-grid,.guard-grid,.road-grid,.studio-grid,.contact-grid{grid-template-columns:1fr;gap:35px}.intro-side{padding-left:22px}.explorer{grid-template-columns:1fr;margin-top:35px}.explorer-tabs{display:grid;grid-template-columns:repeat(4,1fr);border-right:0;border-bottom:1px solid #35454c}.explorer-tab{padding:12px 8px;min-height:63px;font-size:12px;flex-direction:column;align-items:start;gap:3px;border-bottom:0;border-right:1px solid #35454c}.explorer-tab[aria-selected=true]{box-shadow:inset 0 -3px #67dbe5}.tab-arrow,.explorer-side-note{display:none}.architecture-grid,.use-grid{grid-template-columns:1fr}.trio-part{min-height:0;padding:23px}.part-mark{height:67px}.usecase{min-height:0;padding:25px}.use-top{margin-bottom:20px}.validation{grid-template-columns:1fr;gap:15px;padding:23px}.flow{grid-template-columns:1fr;gap:6px}.flow-arrow{transform:rotate(90deg);text-align:center;height:18px;line-height:18px}.flow-block{min-height:48px}.roadmap{grid-template-columns:repeat(2,1fr)}.principles{grid-template-columns:repeat(2,1fr)}.guardian-visual{min-height:260px}.chip-figure{max-width:600px}.studio-number{font-size:105px}.contact{padding:64px 0}.contact-side{padding-left:20px}.hero-status{gap:7px 17px}.hero h1{font-size:clamp(44px,8.9vw,70px)}}
+@media(max-width:430px){.wrap{width:calc(100% - 32px)}.brand{gap:8px}.brand-name{font-size:10px;letter-spacing:.08em}.brand-mark{width:25px;height:25px}.head-right{gap:4px}.lang-switch{padding-left:1px;gap:0}.lang-switch button{padding:8px 5px}.nav-toggle{padding:7px;font-size:11px}.head{gap:4px}.hero-grid{padding-top:56px}.hero h1{font-size:44px}.hero-actions .btn{font-size:13px;padding:11px 13px}.figure-label{font-size:8px}.explorer-tab{font-size:10px}.explorer-copy{padding:10px 16px 24px}.explorer-copy h3{font-size:23px}.capture-caption{padding:10px 12px;font-size:8px}.trio-overlay span{font-size:9px;padding:4px}.principles{grid-template-columns:1fr}.road-step{padding:17px 12px}.road-step h3{font-size:16px}.redaction-note{font-size:8px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
 
-:root {
-  --bg: #000000;
-  --text: #E8E8EC;
-  --text-dim: #8A8A8F;
-  --border: #1F1F23;
-  --max: 1280px;
-  --pad-x: clamp(24px, 5vw, 80px);
-}
+.explorer-tab .tab-preview{width:76px;height:48px;object-fit:contain;flex:0 0 76px;border:1px solid #35454c;background:#020405}.explorer-tab .tab-index{display:none}.explorer-tab .tab-arrow{font-size:16px}.explorer-tab{gap:10px;min-height:82px;padding:12px 10px}.detail-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.guard-copy .detail-links{margin-top:24px}.main-nav a[aria-current=page]{color:#6ce3ed}@media(max-width:850px){.explorer-tab .tab-preview{width:100%;height:auto;aspect-ratio:16/9;flex:0 0 auto}.explorer-tab{min-width:0;gap:6px;min-height:0;padding:9px}.explorer-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:520px){.explorer-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.explorer-tab{font-size:12px;border-bottom:1px solid #26343b}}
 
-html { scroll-behavior: smooth; }
+.earth-hero{min-height:max(640px,calc(100svh - 74px));background:#020406;align-items:center}
+.earth-hero:before{opacity:1;background-position:center center}
+.earth-hero:after{background:linear-gradient(90deg,#0009 0%,#0005 55%,#0002 100%),linear-gradient(0deg,#080b0d 0%,#0000 28%,#0002 100%)}
+.earth-hero .hero-grid{display:block;padding-top:110px;padding-bottom:100px}
+.earth-hero .hero-copy{max-width:780px}
+.earth-hero h1{font-size:clamp(43px,6.2vw,82px);letter-spacing:-.045em;font-weight:350;max-width:850px}
+.earth-hero .hero-subhead{font-size:clamp(22px,2.5vw,31px);font-weight:350;color:#c6d1d5;margin-top:16px;letter-spacing:-.025em}
+.earth-hero .hero-lead{max-width:650px;margin-top:22px}
+.earth-hero .hero-status{margin-top:32px}
+.earth-hero .hero-actions{margin-top:30px}
+.earth-hero .hero-status .bullet:before{background:#a4dbe0}
+.earth-hero .hero-grid{position:relative}
+.earth-next{position:absolute;bottom:22px;left:0;color:#aebbc1;display:flex;align-items:center;gap:12px;font:11px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+.earth-next:before{content:"";height:24px;width:1px;background:#8db5c0}
+.earth-next:hover{color:#6ce3ed}
+.execution{padding:76px 0 82px;background:#0a1013}
+.execution .section-head{margin-bottom:30px}
+.execution .section-head h2{max-width:680px}
+.exec-analogy{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#34454c;border:1px solid #34454c;margin-bottom:26px}
+.exec-analogy>div{padding:20px 24px;background:#0b1216}
+.exec-analogy .mono{color:#6cdae3;font-size:11px}
+.exec-analogy h3{font-size:21px;margin:9px 0}
+.exec-analogy p{font-size:14px}
+.exec-console{border:1px solid #42575f;background:#080d10;min-width:0}
+.exec-top{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:14px 20px;border-bottom:1px solid #34454c;background:#111c21}
+.exec-top .mono{color:#98dce1}
+.exec-top .exec-tag{color:#a3b3b9;font-size:10px;letter-spacing:.04em;text-align:right}
+.exec-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}
+.exec-controls{padding:24px;border-right:1px solid #34454c;min-width:0}
+.exec-trace{padding:24px;min-width:0}
+.exec-controls label{display:block;color:#bbd0d5;margin-bottom:8px;font-size:13px;font-weight:550}
+.exec-controls select{width:100%;padding:12px 30px 12px 12px;color:#e6f1f3;background:#101b20;border:1px solid #4a606a;font:14px system-ui,sans-serif;min-height:46px}
+.exec-controls select:focus-visible{outline:2px solid #6ce3ed;outline-offset:2px}
+.exec-field{margin-bottom:18px}
+.exec-id{padding:11px 12px;border:1px solid #2a3d45;background:#070d0f;font:12px ui-monospace,monospace;color:#90dfe5;overflow-wrap:anywhere;margin-bottom:18px;line-height:1.6}
+.exec-controls .btn{cursor:pointer;min-width:0;min-height:46px;white-space:normal;text-align:left}
+.exec-controls .btn[disabled]{opacity:.5;cursor:default}
+.exec-actions{display:flex;flex-wrap:wrap;gap:10px}
+.exec-small{font-size:12px!important;margin-top:18px;color:#91a6af!important}
+.exec-trace h3{font-size:21px;margin-bottom:12px}
+.exec-steps{list-style:none;padding:0;margin:0}
+.exec-step{border-top:1px solid #26373e;display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 0;min-height:55px}
+.exec-step .seq{font:12px ui-monospace,monospace;color:#6d8b96;padding-top:2px}
+.exec-step strong{font-size:14px;line-height:1.4;display:block}
+.exec-step .step-info{font-size:12px;color:#a7bbc3;line-height:1.45;margin-top:3px;overflow-wrap:anywhere}
+.exec-step[data-state=pass] .step-state{color:#9bd9c2}
+.exec-step[data-state=hold] .step-state{color:#f2bc8b}
+.exec-step[data-state=skip]{opacity:.55}
+.exec-result{margin-top:14px;border:1px solid #43555e;background:#090f12;padding:15px 16px;min-height:100px}
+.exec-result[data-state=pass]{border-left:3px solid #7bc8a9}
+.exec-result[data-state=hold]{border-left:3px solid #e1a674}
+.exec-result .exec-result-title{font-size:16px;font-weight:600;color:#c3d2d8}
+.exec-result[data-state=pass] .exec-result-title{color:#a2dec4}
+.exec-result[data-state=hold] .exec-result-title{color:#f2bc8b}
+.exec-result p{font-size:13px;margin-top:6px}
+.exec-result code{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 ui-monospace,monospace;margin-top:10px;color:#90dfe5}
+.exec-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #34454c}
+.exec-trio>div{padding:18px 20px;min-width:0}
+.exec-trio>div+div{border-left:1px solid #34454c}
+.exec-trio .mono{color:#8fd4da}
+.exec-trio p{font-size:13px;margin-top:6px}
+.exec-trio code{font:11px/1.5 ui-monospace,monospace;display:block;color:#b7c8ce;margin-top:9px;overflow-wrap:anywhere}
+.exec-disclosure{margin-top:16px;font-size:12px;color:#9aadb5}
+.exec-disclosure strong{color:#cfdee2}
+@media (max-width:850px){.earth-hero{min-height:calc(100svh - 65px)}
+.earth-hero .hero-grid{padding:82px 0 78px}
+.earth-hero:after{background:linear-gradient(0deg,#080b0d,#0007 40%,#0008 80%)}
+.earth-hero h1{font-size:clamp(43px,8vw,70px)}
+.earth-next{bottom:20px}
+.execution{padding:58px 0}
+.exec-grid{grid-template-columns:1fr}
+.exec-controls{border-right:0;border-bottom:1px solid #34454c}
+.exec-analogy{grid-template-columns:1fr}
+.exec-trio{grid-template-columns:1fr}
+.exec-trio>div+div{border-left:0;border-top:1px solid #34454c}
+.exec-controls,.exec-trace{padding:18px}
+.exec-step{gap:8px}
+.exec-top{padding:12px 14px}}
+@media (max-width:430px){.earth-hero h1{font-size:44px}
+.earth-hero .hero-grid{padding:56px 0 65px}
+.earth-hero .hero-lead{font-size:16px}
+.earth-hero .hero-status{margin-top:24px}
+.earth-hero .hero-actions{margin-top:24px}
+.exec-step{grid-template-columns:23px minmax(0,1fr) auto;gap:7px}
+.exec-analogy>div{padding:17px}
+.exec-top .mono{font-size:10px}
+.exec-top .exec-tag{font-size:9px}}
+.exec-controls .btn.secondary{background:transparent}
+.exec-controls .btn.secondary:hover{background:#20343b}
+.intelligence-hero .hero-heading{font-size:clamp(46px,6.05vw,88px);font-weight:450;letter-spacing:-.065em;max-width:none;line-height:1.12}
+@media(max-width:1130px){.intelligence-hero .hero-heading{font-size:clamp(45px,6vw,72px)}}
+@media(max-width:850px){.intelligence-hero .hero-heading{font-size:clamp(44px,8.9vw,70px)}}
+@media(max-width:430px){.intelligence-hero .hero-heading{font-size:44px}}
 
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-}
+/* Original reference photographs; no fixed-height clipping. */
+.reference-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;align-items:start;margin-top:30px}.reference-photo{margin:0;min-width:0}.reference-photo a{display:block}.reference-photo img{width:100%;height:auto;display:block;object-fit:contain}.reference-photo figcaption{color:#b2c2ca;font-size:12px;line-height:1.5;margin-top:10px}.reference-photo a:focus-visible{outline:2px solid #6ce3ed;outline-offset:4px}.reference-gallery .reference-photo img{aspect-ratio:3/4;object-fit:contain;object-position:center top;background:#080b0d}.reference-pair{grid-template-columns:repeat(2,minmax(0,1fr));max-width:620px}.reference-pair .reference-photo img{aspect-ratio:auto;max-height:310px;object-position:left center}.reference-hall{margin-top:24px}.reference-hall img{width:100%;height:auto;max-height:none}.reference-gallery .reference-photo a:hover img,.reference-hall a:hover img{opacity:.92}.reference-summary{margin-top:18px}.reference-summary .btn{margin-top:20px}.capture{aspect-ratio:auto;min-height:0}.capture>a{display:block;width:100%}.capture img{width:100%;height:auto;max-height:none;object-fit:contain;filter:none;opacity:1}.capture-index{pointer-events:none}.capture-caption a{color:#9de3e7;text-decoration:underline;text-underline-offset:3px}.reference-photo img{filter:none}.photo-dialog{padding:0;border:1px solid #526b76;background:#090e12;color:#e7f2f3;max-width:96vw;max-height:96vh;overflow:auto}.photo-dialog::backdrop{background:#000d}.photo-dialog img{max-width:94vw;max-height:86vh;object-fit:contain;width:auto;height:auto;margin:auto;display:block}.photo-dialog-head{display:flex;justify-content:end;padding:8px;background:#101a1f}.photo-dialog-head button{font-size:22px;background:none;border:1px solid #577079;padding:0 12px;line-height:1.4}.original-link{white-space:normal}
+@media(max-width:850px){.reference-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.reference-hall{margin-top:18px}}@media(max-width:440px){.reference-gallery{gap:12px}.reference-photo figcaption{font-size:11px}.capture-caption{flex-wrap:wrap}.reference-pair .reference-photo img{max-height:220px}}
 
-a { color: inherit; text-decoration: none; }
-a:hover { color: var(--text); }
+.edge-originals{grid-template-columns:repeat(3,minmax(0,1fr))}.edge-originals .reference-photo img{aspect-ratio:4/3;object-fit:contain}@media(max-width:700px){.edge-originals{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-.mono {
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-size: 12px;
-  color: var(--text-dim);
-}
-
-.container {
-  max-width: var(--max);
-  margin: 0 auto;
-  padding-left: var(--pad-x);
-  padding-right: var(--pad-x);
-}
-
-/* ---------- I18N ---------- */
-.lang { display: none; }
-body[data-lang="de"] .lang-de,
-body[data-lang="en"] .lang-en,
-body[data-lang="fr"] .lang-fr { display: revert; }
-
-/* ---------- HEADER ---------- */
-header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-}
-header .container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  height: 64px;
-  gap: 32px;
-}
-header .brand {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  color: var(--text);
-  white-space: nowrap;
-}
-header nav {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-.lang-switch {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-}
-.lang-switch button {
-  background: none;
-  border: none;
-  color: var(--text-dim);
-  cursor: pointer;
-  font: inherit;
-  letter-spacing: inherit;
-  padding: 4px 2px;
-  transition: color 0.18s ease;
-}
-.lang-switch button:hover { color: var(--text); }
-.lang-switch button.active {
-  color: var(--text);
-  border-bottom: 1px solid var(--text);
-}
-.lang-switch .sep { color: var(--border); user-select: none; }
-header .contact-link {
-  font-size: 14px;
-  color: var(--text-dim);
-  transition: color 0.2s ease;
-}
-header .contact-link:hover { color: var(--text); }
-
-/* ---------- HERO ---------- */
-.hero {
-  position: relative;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  border-bottom: 1px solid var(--border);
-}
-.hero-bg {
-  position: absolute;
-  inset: 0;
-  background-image: url('./assets/bg-circuit.jpg');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  z-index: 0;
-}
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.5);
-  z-index: 1;
-}
-.hero-inner {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  padding-top: 96px;
-  padding-bottom: 96px;
-  animation: fadeIn 1.2s ease forwards;
-}
-.hero-label {
-  margin-bottom: 32px;
-}
-.hero h1 {
-  font-size: clamp(40px, 6vw, 72px);
-  font-weight: 300;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  margin-bottom: 16px;
-  max-width: 900px;
-}
-.hero-subhead {
-  font-size: clamp(20px, 2.4vw, 28px);
-  font-weight: 300;
-  color: var(--text-dim);
-  margin-bottom: 40px;
-  letter-spacing: -0.01em;
-}
-.hero-lead {
-  font-size: 17px;
-  line-height: 1.7;
-  max-width: 640px;
-  margin-bottom: 48px;
-  color: var(--text);
-}
-.cta {
-  display: inline-block;
-  padding: 14px 28px;
-  border: 1px solid var(--text);
-  color: var(--text);
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  transition: background 0.2s ease, color 0.2s ease;
-}
-.cta:hover {
-  background: var(--text);
-  color: var(--bg);
-}
-.hero-status {
-  margin-top: 72px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 32px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  color: var(--text-dim);
-}
-.status-item::before {
-  content: '●';
-  margin-right: 10px;
-  color: var(--text);
-}
-
-/* ---------- SECTION ---------- */
-section.block {
-  padding: 120px 0;
-  border-bottom: 1px solid var(--border);
-}
-.section-label {
-  margin-bottom: 48px;
-}
-.section-title {
-  font-size: clamp(32px, 4vw, 48px);
-  font-weight: 300;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-  margin-bottom: 64px;
-  max-width: 800px;
-}
-
-/* ---------- PRODUKTE ---------- */
-.product {
-  padding: 48px 0;
-  border-top: 1px solid var(--border);
-  display: grid;
-  grid-template-columns: 200px 1fr 200px;
-  gap: 48px;
-  align-items: start;
-}
-.product:last-child { border-bottom: 1px solid var(--border); }
-.product-id {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 13px;
-  letter-spacing: 0.1em;
-  color: var(--text-dim);
-  padding-top: 8px;
-}
-.product-body h3 {
-  font-size: 28px;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  margin-bottom: 16px;
-}
-.product-body p {
-  color: var(--text-dim);
-  font-size: 16px;
-  line-height: 1.7;
-  max-width: 640px;
-}
-.product-status {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  color: var(--text-dim);
-  text-align: right;
-  padding-top: 10px;
-}
-
-/* ---------- PRINZIPIEN ---------- */
-.principles {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0;
-  border-top: 1px solid var(--border);
-  border-left: 1px solid var(--border);
-}
-.principle {
-  padding: 48px 40px;
-  border-right: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-.principle-num {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 13px;
-  letter-spacing: 0.1em;
-  color: var(--text-dim);
-  margin-bottom: 16px;
-}
-.principle-text {
-  font-size: 22px;
-  font-weight: 300;
-  line-height: 1.4;
-  letter-spacing: -0.01em;
-  color: var(--text);
-}
-
-/* ---------- STUDIO ---------- */
-.studio-text {
-  max-width: 720px;
-  font-size: 18px;
-  line-height: 1.75;
-  color: var(--text);
-}
-.studio-text p + p { margin-top: 24px; }
-
-/* ---------- KONTAKT ---------- */
-.contact-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 64px;
-  max-width: 800px;
-}
-.contact-lead {
-  font-size: 20px;
-  font-weight: 300;
-  line-height: 1.5;
-  color: var(--text);
-}
-.contact-info {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 14px;
-  line-height: 2;
-  color: var(--text-dim);
-}
-.contact-info a { color: var(--text); }
-.contact-info a:hover { color: var(--text-dim); }
-
-/* ---------- FOOTER ---------- */
-footer {
-  padding: 40px 0;
-}
-footer .container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  color: var(--text-dim);
-}
-
-/* ---------- ANIMATION ---------- */
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-/* ---------- RESPONSIVE ---------- */
-@media (max-width: 860px) {
-  .product {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-  .product-status {
-    text-align: left;
-    padding-top: 0;
-  }
-  .principles { grid-template-columns: 1fr; }
-  .contact-grid { grid-template-columns: 1fr; gap: 40px; }
-  .hero-status { gap: 20px; flex-direction: column; }
-  section.block { padding: 80px 0; }
-  header .container { gap: 16px; }
-  header nav { gap: 16px; }
-}
+/* Shared Earth horizon; original opening composition remains unchanged. */
+body{background-color:#080b0d;background-image:linear-gradient(180deg,rgba(8,11,13,.88),rgba(8,11,13,.72) 68%,rgba(8,11,13,.82)),url('assets/bg-circuit.jpg');background-position:center center;background-size:cover;background-repeat:no-repeat;background-attachment:fixed}
+.intelligence-hero{background-color:#080b0d}
+.section.soft{background:rgba(12,17,20,.34)}
+.execution{background:rgba(10,16,19,.45)}
+.page-intro{background:radial-gradient(ellipse at 85% 30%,#17323955,transparent 58%),rgba(8,11,13,.16)}
+.contact{background:linear-gradient(115deg,rgba(21,38,45,.72),rgba(10,17,22,.50) 60%)}
+.phone-reference{padding:58px 0 65px}
+.phone-reference h2{font-size:clamp(29px,3.6vw,49px)}
+.phone-reference .intro-grid{align-items:center;gap:38px}
+.phone-reference p{margin-top:13px}
+.phone-reference .state{display:inline-flex;margin-top:17px}
+.phone-reference .detail-links{margin-top:21px}
+.voice-map{border-top:1px solid #42585f;border-bottom:1px solid #42585f;padding:15px 0;min-width:0}
+.voice-stage{display:grid;grid-template-columns:54px minmax(0,1fr);gap:14px;align-items:start;padding:13px 0}
+.voice-stage+.voice-stage{border-top:1px solid #34434b}
+.voice-stage .mono{color:#7fd8e0;padding-top:3px}
+.voice-stage strong{display:block;font-size:16px;line-height:1.3}
+.voice-stage p{font-size:13px;line-height:1.5;margin-top:4px}
+.voice-note{font-size:12px!important;color:#aabec7!important}
+@media(max-width:850px){.phone-reference{padding:48px 0}.phone-reference .intro-grid{gap:24px}}
 </style>
-</head>
+</head><body data-lang="de" id="top">
+<a class="skip" href="#main"><span class="lang lang-de" lang="de">Zum Inhalt</span><span class="lang lang-en" lang="en">Skip to content</span><span class="lang lang-fr" lang="fr">Aller au contenu</span></a>
+<header class="site-header"><div class="wrap head"><a aria-label="NovaMind Studio" class="brand" href="index.html"><span class="brand-mark">N<span>·</span>M</span><span class="brand-name">NOVAMIND STUDIO</span></a><nav aria-label="Navigation" class="main-nav" id="navigation"><a aria-current="page" href="index.html"><span class="lang lang-de" lang="de">Übersicht</span><span class="lang lang-en" lang="en">Overview</span><span class="lang lang-fr" lang="fr">Accueil</span></a><a href="arinet.html"><span class="lang lang-de" lang="de">AriNet</span><span class="lang lang-en" lang="en">AriNet</span><span class="lang lang-fr" lang="fr">AriNet</span></a><a href="guardian.html"><span class="lang lang-de" lang="de">Guardian</span><span class="lang lang-en" lang="en">Guardian</span><span class="lang lang-fr" lang="fr">Guardian</span></a><a href="engineering.html"><span class="lang lang-de" lang="de">Engineering</span><span class="lang lang-en" lang="en">Engineering</span><span class="lang lang-fr" lang="fr">Ingénierie</span></a><a href="studio.html"><span class="lang lang-de" lang="de">Studio</span><span class="lang lang-en" lang="en">Studio</span><span class="lang lang-fr" lang="fr">Studio</span></a><a href="kontakt.html"><span class="lang lang-de" lang="de">Kontakt</span><span class="lang lang-en" lang="en">Contact</span><span class="lang lang-fr" lang="fr">Contact</span></a></nav><div class="head-right"><div aria-label="Language" class="lang-switch" role="group"><button aria-label="Deutsch" aria-pressed="true" class="active" data-lang-btn="de" type="button">DE</button><button aria-label="English" aria-pressed="false" data-lang-btn="en" type="button">EN</button><button aria-label="Français" aria-pressed="false" data-lang-btn="fr" type="button">FR</button></div><button aria-controls="navigation" aria-expanded="false" class="nav-toggle" type="button"><span class="lang lang-de" lang="de">Menü</span><span class="lang lang-en" lang="en">Menu</span><span class="lang lang-fr" lang="fr">Menu</span></button></div></div></header>
+<main id="main"><section class="hero earth-hero" id="start"><div class="wrap hero-grid"><div class="hero-copy"><div class="eyebrow"><span aria-hidden="true" class="swiss"></span><span class="lang lang-de" lang="de">Niedergösgen · Schweiz · Deep Tech</span><span class="lang lang-en" lang="en">Niedergösgen · Switzerland · Deep Tech</span><span class="lang lang-fr" lang="fr">Niedergösgen · Suisse · Deep Tech</span></div><h1><span class="lang lang-de" lang="de">KI und Sicherheit, die lokal läuft.</span><span class="lang lang-en" lang="en">AI and security that runs locally.</span><span class="lang lang-fr" lang="fr">L’IA et la sécurité, en local.</span></h1><p class="hero-subhead"><span class="lang lang-de" lang="de">Ohne Cloud-Zwang. Unter eigener Kontrolle.</span><span class="lang lang-en" lang="en">No mandatory cloud. Under your control.</span><span class="lang lang-fr" lang="fr">Sans cloud imposé. Sous votre contrôle.</span></p><p class="hero-lead"><span class="lang lang-de" lang="de">NovaMind Studio entwickelt AriNet, eine lokal ausführbare KI-Runtime, und Guardian, eine eigenständige Technologie für Hardware-Integrität. Industrielle Präzision, übertragen auf intelligente Systeme.</span><span class="lang lang-en" lang="en">NovaMind Studio develops AriNet, a locally executable AI runtime, and Guardian, an independent hardware integrity technology. Industrial precision, applied to intelligent systems.</span><span class="lang lang-fr" lang="fr">NovaMind Studio développe AriNet, un moteur d’IA local, et Guardian, une technologie indépendante d’intégrité matérielle. La précision industrielle appliquée aux systèmes intelligents.</span></p><div class="hero-actions"><a class="btn primary" href="#intelligenz"><span class="lang lang-de" lang="de">Technologien entdecken ↓</span><span class="lang lang-en" lang="en">Explore technologies ↓</span><span class="lang lang-fr" lang="fr">Découvrir les technologies ↓</span></a><a class="btn secondary" href="#kontakt"><span class="lang lang-de" lang="de">Gespräch anfragen</span><span class="lang lang-en" lang="en">Request a conversation</span><span class="lang lang-fr" lang="fr">Demander un entretien</span><span aria-hidden="true" class="arrow">↗</span></a></div><div class="hero-status"><span class="bullet"><span class="lang lang-de" lang="de">AriNet · Entwicklungsprototyp</span><span class="lang lang-en" lang="en">AriNet · Development prototype</span><span class="lang lang-fr" lang="fr">AriNet · Prototype de développement</span></span><span class="bullet"><span class="lang lang-de" lang="de">Guardian · Eigenständige Technologie</span><span class="lang lang-en" lang="en">Guardian · Independent technology</span><span class="lang lang-fr" lang="fr">Guardian · Technologie indépendante</span></span></div></div><a class="earth-next" href="#intelligenz"><span class="lang lang-de" lang="de">Weiter zur Technologie</span><span class="lang lang-en" lang="en">Continue to technology</span><span class="lang lang-fr" lang="fr">Découvrir la technologie</span></a></div></section>
+<section class="hero intelligence-hero" id="intelligenz"><div class="wrap hero-grid"><div class="hero-copy"><div class="eyebrow"><span aria-hidden="true" class="swiss"></span><span class="lang lang-de" lang="de">Niedergösgen · Schweiz · Deep Tech</span><span class="lang lang-en" lang="en">Niedergösgen · Switzerland · Deep Tech</span><span class="lang lang-fr" lang="fr">Niedergösgen · Suisse · Deep Tech</span></div><h2 class="hero-heading"><span class="lang lang-de" lang="de">Intelligenz unter eigener Kontrolle.</span><span class="lang lang-en" lang="en">Intelligence under your control.</span><span class="lang lang-fr" lang="fr">L’intelligence sous votre contrôle.</span></h2><p class="hero-lead"><span class="lang lang-de" lang="de">NovaMind Studio entwickelt lokale KI-Runtimes und hardware-nahe Integritätsarchitektur. Industrielle Präzision, übertragen auf intelligente Systeme.</span><span class="lang lang-en" lang="en">NovaMind Studio develops local AI runtimes and hardware-level integrity architecture. Industrial precision, applied to intelligent systems.</span><span class="lang lang-fr" lang="fr">NovaMind Studio développe des moteurs d’IA locaux et des architectures d’intégrité matérielle. La précision industrielle appliquée aux systèmes intelligents.</span></p><div class="hero-actions"><a class="btn primary" href="#arinet"><span class="lang lang-de" lang="de">AriNet entdecken</span><span class="lang lang-en" lang="en">Explore AriNet</span><span class="lang lang-fr" lang="fr">Découvrir AriNet</span><span aria-hidden="true" class="arrow">↗</span></a><a class="btn secondary" href="#kontakt"><span class="lang lang-de" lang="de">Gespräch anfragen</span><span class="lang lang-en" lang="en">Request a conversation</span><span class="lang lang-fr" lang="fr">Demander un entretien</span><span aria-hidden="true" class="arrow">↗</span></a></div><div class="hero-status"><span class="bullet"><span class="lang lang-de" lang="de">AriNet · Entwicklungsprototyp</span><span class="lang lang-en" lang="en">AriNet · Development prototype</span><span class="lang lang-fr" lang="fr">AriNet · Prototype de développement</span></span><span class="bullet"><span class="lang lang-de" lang="de">Guardian · Eigenständige Technologie</span><span class="lang lang-en" lang="en">Guardian · Independent technology</span><span class="lang lang-fr" lang="fr">Guardian · Technologie indépendante</span></span></div></div><figure class="hero-figure"><div aria-hidden="true" class="workstation"><div class="tower"><div class="tower-top"></div><div class="tower-light"></div><div class="tower-vents"></div><div class="tower-port"></div><div class="tower-logo">N<span>·</span>M</div></div><div class="display-unit"><div class="display-frame"><div class="display-bar"><span>ARINET / SYSTEM VIEW</span><span class="tiny-dot"></span></div><img alt="" height="505" src="assets/ari-graph-public.webp" width="1200"/><div class="display-footer"><span>COMPONENT MAP</span><span>LOCAL RUNTIME</span></div></div><div class="display-neck"></div><div class="display-foot"></div></div><div class="desk-line"></div></div><figcaption class="figure-label"><span><span class="lang lang-de" lang="de">Digitale Präzisionswerkstatt · Visualisierung</span><span class="lang lang-en" lang="en">Digital precision workshop · Illustration</span><span class="lang lang-fr" lang="fr">Atelier numérique de précision · Illustration</span></span><span><span class="lang lang-de" lang="de">Desktop-Prototyp</span><span class="lang lang-en" lang="en">Desktop prototype</span><span class="lang lang-fr" lang="fr">Prototype desktop</span></span></figcaption></figure></div></section>
+<section class="section" id="produkte"><div class="wrap" id="arinet"><div class="intro-grid"><div><div class="eyebrow"><span class="index">01</span><span class="rule"></span><span class="lang lang-de" lang="de">AriNet / Technologie</span><span class="lang lang-en" lang="en">AriNet / Technology</span><span class="lang lang-fr" lang="fr">AriNet / Technologie</span></div><h2><span class="lang lang-de" lang="de">Eine Runtime. Viele Anwendungen.</span><span class="lang lang-en" lang="en">One runtime. Many applications.</span><span class="lang lang-fr" lang="fr">Un moteur. De multiples applications.</span></h2><p class=""><span class="lang lang-de" lang="de">AriNet ist eine modulare KI-Laufzeitumgebung für lokale Ausführung. Definierte Funktionen, Zustände und Komponenten bilden den Kern. Sprache und Vision sind Schnittstellen zu diesem System – nicht das System selbst.</span><span class="lang lang-en" lang="en">AriNet is a modular AI runtime for local execution. Defined functions, states and components form its core. Speech and vision are interfaces to this system, not the system itself.</span><span class="lang lang-fr" lang="fr">AriNet est un environnement d’exécution d’IA modulaire et local. Des fonctions, états et composants définis constituent son noyau. La voix et la vision sont des interfaces de ce système, et non le système lui-même.</span></p></div><div class="intro-side"><h3><span class="lang lang-de" lang="de">Das Bedienpult ist nicht die Maschine.</span><span class="lang lang-en" lang="en">The control panel is not the machine.</span><span class="lang lang-fr" lang="fr">Le pupitre n’est pas la machine.</span></h3><p class=""><span class="lang lang-de" lang="de">Wie in der CNC-Technik werden Funktion, Parameter und Ablauf getrennt beschrieben. Die Oberfläche macht die Technik zugänglich. Die Runtime führt implementierte Abläufe aus.</span><span class="lang lang-en" lang="en">As in CNC engineering, function, parameters and sequence are described separately. The interface makes the technology accessible. The runtime executes implemented processes.</span><span class="lang lang-fr" lang="fr">Comme en technique CNC, fonction, paramètres et séquence sont décrits séparément. L’interface rend la technologie accessible. Le moteur exécute les processus implémentés.</span></p><div class="techline"><i></i> C++ · Python · JSON · Behavior Trees</div><div class="detail-links"><a class="btn secondary" href="arinet.html"><span class="lang lang-de" lang="de">AriNet im Detail</span><span class="lang lang-en" lang="en">Explore AriNet</span><span class="lang lang-fr" lang="fr">Découvrir AriNet</span><span aria-hidden="true" class="arrow">↗</span></a></div></div></div><div class="explorer"><div aria-label="AriNet views" class="explorer-tabs" role="tablist"><button aria-controls="panel-0" aria-selected="false" class="explorer-tab" id="tab-0" role="tab" tabindex="-1" type="button"><img alt="" aria-hidden="true" class="tab-preview" decoding="async" src="assets/ari-sandbox-public.webp"/><span class="tab-index">01</span><span class="lang lang-de" lang="de">Sandbox</span><span class="lang lang-en" lang="en">Sandbox</span><span class="lang lang-fr" lang="fr">Sandbox</span><span class="tab-arrow">›</span></button><button aria-controls="panel-1" aria-selected="true" class="explorer-tab" id="tab-1" role="tab" tabindex="0" type="button"><img alt="" aria-hidden="true" class="tab-preview" decoding="async" src="assets/ari-graph-public.webp"/><span class="tab-index">02</span><span class="lang lang-de" lang="de">Systemgraph</span><span class="lang lang-en" lang="en">System graph</span><span class="lang lang-fr" lang="fr">Graphe système</span><span class="tab-arrow">›</span></button><button aria-controls="panel-2" aria-selected="false" class="explorer-tab" id="tab-2" role="tab" tabindex="-1" type="button"><img alt="" aria-hidden="true" class="tab-preview" decoding="async" src="assets/ari-node-public.webp"/><span class="tab-index">03</span><span class="lang lang-de" lang="de">Knoteninspektion</span><span class="lang lang-en" lang="en">Node inspection</span><span class="lang lang-fr" lang="fr">Inspection de nœud</span><span class="tab-arrow">›</span></button><button aria-controls="panel-3" aria-selected="false" class="explorer-tab" id="tab-3" role="tab" tabindex="-1" type="button"><img alt="" aria-hidden="true" class="tab-preview" decoding="async" src="assets/ari-trio-public.webp"/><span class="tab-index">04</span><span class="lang lang-de" lang="de">TRIO-Editor</span><span class="lang lang-en" lang="en">TRIO editor</span><span class="lang lang-fr" lang="fr">Éditeur TRIO</span><span class="tab-arrow">›</span></button><div class="explorer-side-note"><span class="lang lang-de" lang="de">Vier Ansichten desselben Entwicklungsprototyps. Keine Live-Verbindung zur Runtime.</span><span class="lang lang-en" lang="en">Four views of the same development prototype. No live connection to the runtime.</span><span class="lang lang-fr" lang="fr">Quatre vues du même prototype. Aucune connexion directe au moteur.</span></div></div><div class="explorer-content"><div aria-labelledby="tab-0" class="explorer-panel" hidden="" id="panel-0" role="tabpanel"><div class="capture"><a href="assets/ari-sandbox-public.webp" data-photo="true" aria-label="Originalaufnahme vergrössern"><img alt="AriNet – Sandbox" src="assets/ari-sandbox-public.webp" width="1737" height="1077"/></a><span class="capture-index">ARI / 01</span></div><div class="capture-caption"><span><span class="lang lang-de" lang="de">Originalaufnahme · redigiert</span><span class="lang lang-en" lang="en">Original capture · redacted</span><span class="lang lang-fr" lang="fr">Capture originale · expurgée</span></span><a class="original-link" href="assets/ari-sandbox-public.webp" target="_blank" rel="noopener"><span class="lang lang-de" lang="de">Originalauflösung ↗</span><span class="lang lang-en" lang="en">Full resolution ↗</span><span class="lang lang-fr" lang="fr">Pleine résolution ↗</span></a></div><div class="explorer-copy"><h3><span class="lang lang-de" lang="de">Die Oberfläche ist das Bedienpult.</span><span class="lang lang-en" lang="en">The interface is the control panel.</span><span class="lang lang-fr" lang="fr">L’interface est le pupitre.</span></h3><p class=""><span class="lang lang-de" lang="de">Die native AriNet-Sandbox zeigt einen lokalen Kamerazugriff und den Systemzustand. Die lokalen Netzwerkangaben sind in der Aufnahme maskiert.</span><span class="lang lang-en" lang="en">The native AriNet sandbox shows access to a local camera and system status. Local network details are masked in this capture.</span><span class="lang lang-fr" lang="fr">La sandbox native d’AriNet montre l’accès à une caméra locale et l’état du système. Les informations réseau locales sont masquées.</span></p></div></div><div aria-labelledby="tab-1" class="explorer-panel" id="panel-1" role="tabpanel"><div class="capture"><a href="assets/ari-graph-public.webp" data-photo="true" aria-label="Originalaufnahme vergrössern"><img alt="AriNet – System graph" src="assets/ari-graph-public.webp" width="1536" height="936"/></a><span class="capture-index">ARI / 02</span></div><div class="capture-caption"><span><span class="lang lang-de" lang="de">Originalaufnahme · volle Auflösung</span><span class="lang lang-en" lang="en">Original capture · full resolution</span><span class="lang lang-fr" lang="fr">Capture originale · pleine résolution</span></span><a class="original-link" href="assets/ari-graph-public.webp" target="_blank" rel="noopener"><span class="lang lang-de" lang="de">Originalauflösung ↗</span><span class="lang lang-en" lang="en">Full resolution ↗</span><span class="lang lang-fr" lang="fr">Pleine résolution ↗</span></a></div><div class="explorer-copy"><h3><span class="lang lang-de" lang="de">Ein System aus Komponenten.</span><span class="lang lang-en" lang="en">A system of components.</span><span class="lang lang-fr" lang="fr">Un système de composants.</span></h3><p class=""><span class="lang lang-de" lang="de">Die Graphansicht visualisiert Komponenten und ihre Verbindungen. Sie macht die Struktur der Runtime sichtbar; sie ist keine Darstellung der Gewichte eines Sprachmodells.</span><span class="lang lang-en" lang="en">The graph view visualises components and their connections. It exposes the structure of the runtime, not the weights of a language model.</span><span class="lang lang-fr" lang="fr">Le graphe visualise les composants et leurs connexions. Il expose la structure du moteur d’exécution, et non les poids d’un modèle de langage.</span></p></div></div><div aria-labelledby="tab-2" class="explorer-panel" hidden="" id="panel-2" role="tabpanel"><div class="capture"><a href="assets/ari-node-public.webp" data-photo="true" aria-label="Originalaufnahme vergrössern"><img alt="AriNet – Node inspection" src="assets/ari-node-public.webp" width="1629" height="918"/></a><span class="capture-index">ARI / 03</span></div><div class="capture-caption"><span><span class="lang lang-de" lang="de">Originalaufnahme · volle Auflösung</span><span class="lang lang-en" lang="en">Original capture · full resolution</span><span class="lang lang-fr" lang="fr">Capture originale · pleine résolution</span></span><a class="original-link" href="assets/ari-node-public.webp" target="_blank" rel="noopener"><span class="lang lang-de" lang="de">Originalauflösung ↗</span><span class="lang lang-en" lang="en">Full resolution ↗</span><span class="lang lang-fr" lang="fr">Pleine résolution ↗</span></a></div><div class="explorer-copy"><h3><span class="lang lang-de" lang="de">Eine Komponente wird sichtbar.</span><span class="lang lang-en" lang="en">Inspect a single component.</span><span class="lang lang-fr" lang="fr">Examiner un composant.</span></h3><p class=""><span class="lang lang-de" lang="de">Ein ausgewählter Knoten ermöglicht den Blick auf eine einzelne Systemkomponente. Die Zuordnung zu den zugehörigen Dateien schafft die Grundlage für technische Diagnose und Wartung.</span><span class="lang lang-en" lang="en">A selected node brings a single system component into focus. Its associated files provide the basis for technical diagnostics and maintenance.</span><span class="lang lang-fr" lang="fr">Un nœud sélectionné permet d’examiner un composant du système. Les fichiers associés servent de base au diagnostic et à la maintenance.</span></p></div></div><div aria-labelledby="tab-3" class="explorer-panel" hidden="" id="panel-3" role="tabpanel"><div class="capture"><a href="assets/ari-trio-public.webp" data-photo="true" aria-label="Originalaufnahme vergrössern"><img alt="AriNet – TRIO editor" src="assets/ari-trio-public.webp" width="1692" height="920"/></a><span class="capture-index">ARI / 04</span></div><div class="capture-caption"><span><span class="lang lang-de" lang="de">Originalaufnahme · lokale Pfade maskiert</span><span class="lang lang-en" lang="en">Original capture · local paths masked</span><span class="lang lang-fr" lang="fr">Capture originale · chemins locaux masqués</span></span><a class="original-link" href="assets/ari-trio-public.webp" target="_blank" rel="noopener"><span class="lang lang-de" lang="de">Originalauflösung ↗</span><span class="lang lang-en" lang="en">Full resolution ↗</span><span class="lang lang-fr" lang="fr">Pleine résolution ↗</span></a></div><div class="explorer-copy"><h3><span class="lang lang-de" lang="de">Code. Konfiguration. Verhalten.</span><span class="lang lang-en" lang="en">Code. Configuration. Behaviour.</span><span class="lang lang-fr" lang="fr">Code. Configuration. Comportement.</span></h3><p class=""><span class="lang lang-de" lang="de">Der TRIO-Editor ordnet Programmcode, JSON und Behavior Tree einer Komponente zu. Die Aufnahme zeigt die Struktur und einen Ausschnitt der Implementierung.</span><span class="lang lang-en" lang="en">The TRIO editor associates program code, JSON and a behaviour tree with a component. The capture shows the structure and an excerpt of the implementation.</span><span class="lang lang-fr" lang="fr">L’éditeur TRIO associe code, JSON et arbre de comportement à un composant. La capture montre la structure et un extrait de l’implémentation.</span></p></div></div></div></div></div></section>
+<section class="section soft" id="architektur"><div class="wrap"><div class="section-head"><div><div class="eyebrow"><span class="index">02</span><span class="rule"></span><span class="lang lang-de" lang="de">TRIO / Architektur</span><span class="lang lang-en" lang="en">TRIO / Architecture</span><span class="lang lang-fr" lang="fr">TRIO / Architecture</span></div><h2><span class="lang lang-de" lang="de">Präzision auf Komponentenebene.</span><span class="lang lang-en" lang="en">Precision at component level.</span><span class="lang lang-fr" lang="fr">La précision au niveau des composants.</span></h2></div><p class=""><span class="lang lang-de" lang="de">Das TRIO-Prinzip verbindet die drei Dateitypen einer Komponente. Eine nachvollziehbare Struktur statt einer undurchsichtigen Ausführung.</span><span class="lang lang-en" lang="en">The TRIO principle connects a component’s three file types. A traceable structure rather than opaque execution.</span><span class="lang lang-fr" lang="fr">Le principe TRIO relie les trois types de fichiers d’un composant. Une structure traçable plutôt qu’une exécution opaque.</span></p></div><div class="architecture-grid"><article class="trio-part cyan"><div class="part-top"><span>01</span><span>.PY</span></div><div aria-hidden="true" class="part-mark">&lt;/&gt;</div><h3><span class="lang lang-de" lang="de">Implementierung</span><span class="lang lang-en" lang="en">Implementation</span><span class="lang lang-fr" lang="fr">Implémentation</span></h3><p class=""><span class="lang lang-de" lang="de">Was eine Komponente ausführt.</span><span class="lang lang-en" lang="en">What a component executes.</span><span class="lang lang-fr" lang="fr">Ce qu’un composant exécute.</span></p></article><article class="trio-part gold"><div class="part-top"><span>02</span><span>.JSON</span></div><div aria-hidden="true" class="part-mark">{ · }</div><h3><span class="lang lang-de" lang="de">Konfiguration</span><span class="lang lang-en" lang="en">Configuration</span><span class="lang lang-fr" lang="fr">Configuration</span></h3><p class=""><span class="lang lang-de" lang="de">Parameter, Identität und Abhängigkeiten.</span><span class="lang lang-en" lang="en">Parameters, identity and dependencies.</span><span class="lang lang-fr" lang="fr">Paramètres, identité et dépendances.</span></p></article><article class="trio-part green"><div class="part-top"><span>03</span><span>.BT.XML</span></div><div aria-hidden="true" class="part-mark"><svg fill="none" height="50" stroke="currentColor" stroke-width="1.5" viewbox="0 0 90 55" width="75"><path d="M45 11V26H15V40M45 26V40M45 26H75V40"></path><rect height="12" width="14" x="38" y="3"></rect><rect height="11" width="14" x="8" y="40"></rect><rect height="11" width="14" x="38" y="40"></rect><rect height="11" width="14" x="68" y="40"></rect></svg></div><h3><span class="lang lang-de" lang="de">Behavior Tree</span><span class="lang lang-en" lang="en">Behaviour tree</span><span class="lang lang-fr" lang="fr">Arbre de comportement</span></h3><p class=""><span class="lang lang-de" lang="de">Wann und unter welchen Bedingungen sie agiert.</span><span class="lang lang-en" lang="en">When and under which conditions it acts.</span><span class="lang lang-fr" lang="fr">Quand et sous quelles conditions il agit.</span></p></article></div><div aria-label="Conceptual architecture" class="flow"><div class="flow-block"><span class="lang lang-de" lang="de">Sensor / Bedienung</span><span class="lang lang-en" lang="en">Sensor / interface</span><span class="lang lang-fr" lang="fr">Capteur / interface</span></div><span aria-hidden="true" class="flow-arrow">→</span><div class="flow-block">INPUT<br/>CHANNEL</div><span aria-hidden="true" class="flow-arrow">→</span><div class="flow-block core">ARINET<br/>RUNTIME / TRIO</div><span aria-hidden="true" class="flow-arrow">→</span><div class="flow-block">OUTPUT<br/>CHANNEL</div><span aria-hidden="true" class="flow-arrow">→</span><div class="flow-block"><span class="lang lang-de" lang="de">Lokale Ausgabe</span><span class="lang lang-en" lang="en">Local output</span><span class="lang lang-fr" lang="fr">Sortie locale</span></div></div><p class="flow-note"><span class="lang lang-de" lang="de">Vereinfachtes Architekturprinzip: gemeinsame Verarbeitungspipeline, austauschbare Adapter. Keine vollständige Systemdokumentation.</span><span class="lang lang-en" lang="en">Simplified architectural principle: shared processing pipeline, interchangeable adapters. Not a complete system specification.</span><span class="lang lang-fr" lang="fr">Principe architectural simplifié : chaîne de traitement commune, adaptateurs interchangeables. Ne constitue pas une spécification complète.</span></p><div class="validation"><div><div class="eyebrow"><span class="lang lang-de" lang="de">Interaktives Prüfbeispiel</span><span class="lang lang-en" lang="en">Interactive verification example</span><span class="lang lang-fr" lang="fr">Exemple de vérification interactif</span></div><h3><span class="lang lang-de" lang="de">Definierte Bedingungen. Definierte Reaktion.</span><span class="lang lang-en" lang="en">Defined conditions. Defined response.</span><span class="lang lang-fr" lang="fr">Conditions définies. Réaction définie.</span></h3><p class=""><span class="lang lang-de" lang="de">Das vereinfachte Beispiel zeigt die Idee einer Integritätsentscheidung: Ein abweichender Referenzwert führt zu Prüfbedarf statt einer stillen Freigabe.</span><span class="lang lang-en" lang="en">This simplified example illustrates an integrity decision: a reference mismatch requires review rather than silent approval.</span><span class="lang lang-fr" lang="fr">Cet exemple simplifié illustre une décision d’intégrité : une divergence de référence exige un contrôle plutôt qu’une validation silencieuse.</span></p><p class="flow-note"><span class="lang lang-de" lang="de">Illustration im Browser, kein Nachweis einer Live-Prüfung oder Sicherheitszertifizierung.</span><span class="lang lang-en" lang="en">Browser illustration, not evidence of a live check or safety certification.</span><span class="lang lang-fr" lang="fr">Illustration dans le navigateur, sans preuve de contrôle réel ni de certification.</span></p></div><div><div class="mono"><span class="lang lang-de" lang="de">Referenzvergleich / Beispiel</span><span class="lang lang-en" lang="en">Reference comparison / example</span><span class="lang lang-fr" lang="fr">Comparaison de référence / exemple</span></div><div aria-label="Reference state" class="choice-row" role="group"><button aria-pressed="true" class="choice" data-check="match" type="button"><span class="lang lang-de" lang="de">Wert stimmt überein</span><span class="lang lang-en" lang="en">Value matches</span><span class="lang lang-fr" lang="fr">Valeur identique</span></button><button aria-pressed="false" class="choice" data-check="mismatch" type="button"><span class="lang lang-de" lang="de">Abweichung</span><span class="lang lang-en" lang="en">Mismatch</span><span class="lang lang-fr" lang="fr">Divergence</span></button></div><div aria-live="polite" class="test-output" data-state="pass" id="test-output" role="status"><div id="result-pass"><div class="result"><span class="lang lang-de" lang="de">Bedingung erfüllt</span><span class="lang lang-en" lang="en">Condition met</span><span class="lang lang-fr" lang="fr">Condition satisfaite</span></div><p class=""><span class="lang lang-de" lang="de">Die Beispielregel erlaubt den nächsten definierten Schritt.</span><span class="lang lang-en" lang="en">The example rule allows the next defined step.</span><span class="lang lang-fr" lang="fr">La règle d’exemple autorise l’étape définie suivante.</span></p></div><div hidden="" id="result-hold"><div class="result"><span class="lang lang-de" lang="de">Prüfbedarf</span><span class="lang lang-en" lang="en">Review required</span><span class="lang lang-fr" lang="fr">Contrôle requis</span></div><p class=""><span class="lang lang-de" lang="de">Die Beispielregel hält den Ablauf an. Die Abweichung muss geprüft werden.</span><span class="lang lang-en" lang="en">The example rule stops the process. The mismatch requires review.</span><span class="lang lang-fr" lang="fr">La règle d’exemple arrête le processus. La divergence doit être vérifiée.</span></p></div></div></div></div></div></section><section class="section execution" id="ausfuehrung"><div class="wrap"><div class="section-head"><div><div class="eyebrow"><span class="rule"></span><span class="lang lang-de" lang="de">AriNet / Befehlsausführung</span><span class="lang lang-en" lang="en">AriNet / Command execution</span><span class="lang lang-fr" lang="fr">AriNet / Exécution des commandes</span></div><h2><span class="lang lang-de" lang="de">Vom Befehl zur kontrollierten Ausführung.</span><span class="lang lang-en" lang="en">From command to controlled execution.</span><span class="lang lang-fr" lang="fr">De la commande à l’exécution maîtrisée.</span></h2></div><p><span class="lang lang-de" lang="de">Eine CNC-Steuerung führt definierte Funktionen anhand von Parametern und Maschinenzuständen aus. AriNet überträgt dieses Prinzip auf eine intelligente Software-Runtime. Das Sprachmodell ist nicht die ausführende Instanz.</span><span class="lang lang-en" lang="en">A CNC controller executes defined functions according to parameters and machine states. AriNet transfers that principle to an intelligent software runtime. The language model is not the executing authority.</span><span class="lang lang-fr" lang="fr">Une commande CNC exécute des fonctions définies en fonction des paramètres et de l’état de la machine. AriNet transpose ce principe à un moteur logiciel intelligent. Le modèle de langage n’est pas l’instance d’exécution.</span></p></div><div class="exec-analogy"><div><div class="mono">CNC / NC</div><h3><span class="lang lang-de" lang="de">Befehl → Parameter → Ablauf</span><span class="lang lang-en" lang="en">Command → parameters → sequence</span><span class="lang lang-fr" lang="fr">Commande → paramètres → séquence</span></h3><p><span class="lang lang-de" lang="de">Beispiel bei festgelegtem Werkstücknullpunkt, G90 (Absolutmass), G21 (mm) und G94 (Vorschub pro Minute): G0 X100 Y50 Z100 positioniert im Eilgang. G1 X120 Y50 Z100 F300 interpoliert linear zum Zielpunkt mit 300 mm/min. Befehl, Parameter und Maschinenzustand bestimmen die Ausführung.</span><span class="lang lang-en" lang="en">Example with a defined workpiece zero, G90 (absolute positioning), G21 (mm) and G94 (feed per minute): G0 X100 Y50 Z100 positions the axes at rapid traverse. G1 X120 Y50 Z100 F300 performs linear interpolation to the target at 300 mm/min. The command, parameters and machine state determine execution.</span><span class="lang lang-fr" lang="fr">Exemple avec une origine pièce définie, G90 (cotes absolues), G21 (mm) et G94 (avance par minute) : G0 X100 Y50 Z100 positionne les axes en rapide. G1 X120 Y50 Z100 F300 réalise une interpolation linéaire jusqu’au point cible à 300 mm/min. La commande, les paramètres et l’état de la machine déterminent l’exécution.</span></p></div><div><div class="mono">ARINET / TRIO</div><h3><span class="lang lang-de" lang="de">Intent → Regel → Funktion</span><span class="lang lang-en" lang="en">Intent → rule → function</span><span class="lang lang-fr" lang="fr">Intention → règle → fonction</span></h3><p><span class="lang lang-de" lang="de">Die Eingabe wird einer registrierten Funktion zugeordnet. Konfiguration und Behavior Tree bestimmen die Bedingungen. Code führt die erlaubte Funktion aus.</span><span class="lang lang-en" lang="en">Input maps to a registered function. Configuration and the behaviour tree define the conditions. Code executes the permitted function.</span><span class="lang lang-fr" lang="fr">L’entrée est associée à une fonction enregistrée. La configuration et l’arbre de comportement définissent les conditions. Le code exécute la fonction autorisée.</span></p></div></div><div class="exec-console" data-execution=""><div class="exec-top"><div class="mono">ARINET / EXECUTION LAB</div><div class="exec-tag"><span class="lang lang-de" lang="de">INTERAKTIVES MODELL · OFFLINE</span><span class="lang lang-en" lang="en">INTERACTIVE MODEL · OFFLINE</span><span class="lang lang-fr" lang="fr">MODÈLE INTERACTIF · HORS LIGNE</span></div></div><div class="exec-grid"><div class="exec-controls"><div class="exec-field"><label for="exec-command"><span class="lang lang-de" lang="de">01 / Befehl wählen</span><span class="lang lang-en" lang="en">01 / Select command</span><span class="lang lang-fr" lang="fr">01 / Choisir la commande</span></label><select id="exec-command"><option data-de="Ari, zeig mir den Systemstatus." data-en="Ari, show me the system status." data-fr="Ari, montre-moi l’état du système." value="SHOW_STATUS">Ari, zeig mir den Systemstatus.</option><option data-de="Ari, öffne die lokale Referenz." data-en="Ari, open the local reference." data-fr="Ari, ouvre la référence locale." value="OPEN_REFERENCE">Ari, öffne die lokale Referenz.</option><option data-de="Ari, führe einen unbekannten Befehl aus." data-en="Ari, execute an unknown command." data-fr="Ari, exécute une commande inconnue." value="UNKNOWN">Ari, führe einen unbekannten Befehl aus.</option></select></div><div class="exec-field"><label for="exec-scenario"><span class="lang lang-de" lang="de">02 / Systemzustand wählen</span><span class="lang lang-en" lang="en">02 / Select system state</span><span class="lang lang-fr" lang="fr">02 / Choisir l’état du système</span></label><select id="exec-scenario"><option data-de="Referenz gültig · Zugriff erlaubt" data-en="Valid reference · access allowed" data-fr="Référence valide · accès autorisé" value="ready">Referenz gültig · Zugriff erlaubt</option><option data-de="Referenzabweichung" data-en="Reference mismatch" data-fr="Référence divergente" value="mismatch">Referenzabweichung</option><option data-de="Zugriff nicht freigegeben" data-en="Access not authorised" data-fr="Accès non autorisé" value="denied">Zugriff nicht freigegeben</option></select></div><div class="exec-id" id="exec-id">COMMAND = SHOW_STATUS<br/>STATE = READY</div><div class="exec-actions"><button class="btn primary" id="exec-run" type="button"><span class="lang lang-de" lang="de">Befehl ausführen</span><span class="lang lang-en" lang="en">Execute command</span><span class="lang lang-fr" lang="fr">Exécuter la commande</span> <span aria-hidden="true" class="arrow">→</span></button><button class="btn secondary" id="exec-reset" type="button"><span class="lang lang-de" lang="de">Zurücksetzen</span><span class="lang lang-en" lang="en">Reset</span><span class="lang lang-fr" lang="fr">Réinitialiser</span></button></div><p class="exec-small"><span class="lang lang-de" lang="de">Ändere den Systemzustand oder wähle einen unbekannten Befehl. Wiederhole anschliessend dieselbe Kombination: Die Entscheidung bleibt gleich.</span><span class="lang lang-en" lang="en">Change the system state or select an unknown command. Repeat the same combination: the decision remains the same.</span><span class="lang lang-fr" lang="fr">Modifiez l’état du système ou choisissez une commande inconnue. Répétez la même combinaison : la décision reste identique.</span></p></div><div class="exec-trace"><h3><span class="lang lang-de" lang="de">Ausführungsspur</span><span class="lang lang-en" lang="en">Execution trace</span><span class="lang lang-fr" lang="fr">Trace d’exécution</span></h3><ol class="exec-steps"><li class="exec-step" data-state="idle" data-step="0"><span class="seq">01</span><div><strong><span class="lang lang-de" lang="de">Eingabe / Befehls-ID</span><span class="lang lang-en" lang="en">Input / command ID</span><span class="lang lang-fr" lang="fr">Entrée / identifiant de commande</span></strong><div class="step-info"></div></div><span class="step-state">—</span></li><li class="exec-step" data-state="idle" data-step="1"><span class="seq">02</span><div><strong><span class="lang lang-de" lang="de">Befehl registriert?</span><span class="lang lang-en" lang="en">Command registered?</span><span class="lang lang-fr" lang="fr">Commande enregistrée ?</span></strong><div class="step-info"></div></div><span class="step-state">—</span></li><li class="exec-step" data-state="idle" data-step="2"><span class="seq">03</span><div><strong><span class="lang lang-de" lang="de">Parameter &amp; Referenz prüfen</span><span class="lang lang-en" lang="en">Check parameters &amp; reference</span><span class="lang lang-fr" lang="fr">Vérifier paramètres et référence</span></strong><div class="step-info"></div></div><span class="step-state">—</span></li><li class="exec-step" data-state="idle" data-step="3"><span class="seq">04</span><div><strong><span class="lang lang-de" lang="de">Berechtigung prüfen</span><span class="lang lang-en" lang="en">Check permission</span><span class="lang lang-fr" lang="fr">Vérifier l’autorisation</span></strong><div class="step-info"></div></div><span class="step-state">—</span></li><li class="exec-step" data-state="idle" data-step="4"><span class="seq">05</span><div><strong><span class="lang lang-de" lang="de">Ausgabe ausführen</span><span class="lang lang-en" lang="en">Execute output</span><span class="lang lang-fr" lang="fr">Exécuter la sortie</span></strong><div class="step-info"></div></div><span class="step-state">—</span></li></ol><div aria-live="polite" class="exec-result" data-state="idle" id="exec-result" role="status"><div class="exec-result-title"></div><p></p><code></code></div></div></div><div class="exec-trio"><div><div class="mono">.JSON / CONFIG</div><p><span class="lang lang-de" lang="de">Erlaubte Befehle und Referenzzustand.</span><span class="lang lang-en" lang="en">Allowed commands and reference state.</span><span class="lang lang-fr" lang="fr">Commandes autorisées et état de référence.</span></p><code>allow: SHOW_STATUS, OPEN_REFERENCE</code></div><div><div class="mono">.BT.XML / BEHAVIOR</div><p><span class="lang lang-de" lang="de">Bedingungen vor Ausführung. Bei Abweichung kein weiterer Schritt.</span><span class="lang lang-en" lang="en">Conditions before execution. No further step on mismatch.</span><span class="lang lang-fr" lang="fr">Conditions avant exécution. Aucune étape suivante en cas de divergence.</span></p><code>REGISTERED → REFERENCE → ACCESS → EXECUTE</code></div><div><div class="mono">.PY / IMPLEMENTATION</div><p><span class="lang lang-de" lang="de">Eine implementierte Lesefunktion liefert eine definierte Ausgabe.</span><span class="lang lang-en" lang="en">An implemented read function delivers a defined output.</span><span class="lang lang-fr" lang="fr">Une fonction de lecture implémentée fournit une sortie définie.</span></p><code>show_status() / open_reference()</code></div></div></div><p class="exec-disclosure"><span class="lang lang-de" lang="de">Dieses Browsermodell verwendet fiktive, unveränderliche Beispieldaten. Es demonstriert eine deterministische Entscheidungslogik, ist aber kein Live-Zugriff auf AriNet und kein Nachweis von funktionaler Sicherheit. Die Befehls-IDs und Regeln sind illustrative Beispiele, kein Auszug aus dem Produktivcode.</span><span class="lang lang-en" lang="en">This browser model uses fictitious, fixed sample data. It demonstrates deterministic decision logic, not live access to AriNet or proof of functional safety. Command IDs and rules are illustrative examples, not production code.</span><span class="lang lang-fr" lang="fr">Ce modèle de navigateur utilise des données fictives et fixes. Il illustre une logique de décision déterministe, sans accès réel à AriNet ni preuve de sécurité fonctionnelle. Les identifiants et règles sont des exemples, pas du code de production.</span></p></div></section>
+<section class="section" id="anwendungen"><div class="wrap"><div class="section-head"><div><div class="eyebrow"><span class="index">03</span><span class="rule"></span><span class="lang lang-de" lang="de">Anwendungen / Edge Computing</span><span class="lang lang-en" lang="en">Applications / Edge Computing</span><span class="lang lang-fr" lang="fr">Applications / Edge Computing</span></div><h2><span class="lang lang-de" lang="de">Eine Basis. Unterschiedliche Aufgaben.</span><span class="lang lang-en" lang="en">One foundation. Different tasks.</span><span class="lang lang-fr" lang="fr">Une base. Des tâches différentes.</span></h2></div><p class=""><span class="lang lang-de" lang="de">AriNet ist auf anwendungsspezifische Integration ausgelegt. Der Entwicklungsstand wird pro Anwendungsbereich ausgewiesen.</span><span class="lang lang-en" lang="en">AriNet is designed for application-specific integration. Development status is shown for each area.</span><span class="lang lang-fr" lang="fr">AriNet est conçu pour une intégration adaptée à chaque application. L’état de développement est indiqué par domaine.</span></p></div><div class="use-grid"><article class="usecase"><div class="use-top"><svg aria-hidden="true" fill="none" height="44" stroke="currentColor" stroke-width="1.35" viewbox="0 0 44 44" width="44"><path d="M10 3h15l9 9v25H10zM25 3v9h9M16 19h12M16 25h12M16 31h8"></path></svg><span class="mono">01 / LOCAL KNOWLEDGE</span></div><h3><span class="lang lang-de" lang="de">Technische Dokumentation</span><span class="lang lang-en" lang="en">Technical documentation</span><span class="lang lang-fr" lang="fr">Documentation technique</span></h3><p class=""><span class="lang lang-de" lang="de">Freigegebene Handbücher, Baugruppenzeichnungen und Revisionsstände lokal verfügbar machen. Konzept für eine technische Wissensassistenz.</span><span class="lang lang-en" lang="en">Make approved manuals, assembly drawings and revisions available locally. A concept for technical knowledge assistance.</span><span class="lang lang-fr" lang="fr">Rendre accessibles localement les manuels approuvés, plans d’assemblage et révisions. Concept d’assistance documentaire technique.</span></p><div class="use-status"><span class="state"><span class="lang lang-de" lang="de">Anwendungskonzept</span><span class="lang lang-en" lang="en">Application concept</span><span class="lang lang-fr" lang="fr">Concept d’application</span></span></div></article><article class="usecase"><div class="use-top"><svg aria-hidden="true" fill="none" height="44" stroke="currentColor" stroke-width="1.35" viewbox="0 0 44 44" width="44"><rect height="24" rx="2" width="24" x="10" y="10"></rect><rect height="12" width="12" x="16" y="16"></rect><path d="M14 4v6M22 4v6M30 4v6M14 34v6M22 34v6M30 34v6M4 14h6M4 22h6M4 30h6M34 14h6M34 22h6M34 30h6"></path></svg><span class="mono">02 / EDGE COMPUTING</span></div><h3><span class="lang lang-de" lang="de">Lokale Sensorik</span><span class="lang lang-en" lang="en">Local sensing</span><span class="lang lang-fr" lang="fr">Capteurs locaux</span></h3><p class=""><span class="lang lang-de" lang="de">Kameras und eingebettete Hardware über austauschbare Adapter anbinden. Lokale Kamerazugriffe sind am Prototyp erprobt; vollständige Edge-Integration ist in Entwicklung.</span><span class="lang lang-en" lang="en">Connect cameras and embedded hardware through interchangeable adapters. Local camera access has been explored on the prototype; full edge integration is in development.</span><span class="lang lang-fr" lang="fr">Relier caméras et matériel embarqué via des adaptateurs interchangeables. L’accès caméra local a été expérimenté sur le prototype ; l’intégration edge complète est en développement.</span></p><div class="use-status"><span class="state"><span class="lang lang-de" lang="de">Teilfunktionen erprobt</span><span class="lang lang-en" lang="en">Partial functions explored</span><span class="lang lang-fr" lang="fr">Fonctions partielles expérimentées</span></span></div></article><article class="usecase"><div class="use-top"><svg aria-hidden="true" fill="none" height="44" stroke="currentColor" stroke-width="1.35" viewbox="0 0 44 44" width="44"><rect height="29" rx="2" width="38" x="3" y="6"></rect><path d="M7 22h7l4-10 6 17 5-7h8M16 39h12"></path></svg><span class="mono">03 / INDUSTRIAL ASSISTANCE</span></div><h3><span class="lang lang-de" lang="de">Systemdiagnose</span><span class="lang lang-en" lang="en">System diagnostics</span><span class="lang lang-fr" lang="fr">Diagnostic système</span></h3><p class=""><span class="lang lang-de" lang="de">Komponenten, Statusinformationen und Dateizustände für nachvollziehbare Diagnose zugänglich machen. Weiterführende Funktionen werden anwendungsspezifisch validiert.</span><span class="lang lang-en" lang="en">Expose components, status information and file states for traceable diagnostics. Further functions require application-specific validation.</span><span class="lang lang-fr" lang="fr">Rendre accessibles les composants, états et fichiers pour un diagnostic traçable. Les fonctions supplémentaires nécessitent une validation par application.</span></p><div class="use-status"><span class="state"><span class="lang lang-de" lang="de">Entwicklungsprototyp</span><span class="lang lang-en" lang="en">Development prototype</span><span class="lang lang-fr" lang="fr">Prototype de développement</span></span></div></article></div><div class="intro-grid" style="margin-top:45px"><div><h3><span class="lang lang-de" lang="de">Offline ist ein Betriebsprinzip.</span><span class="lang lang-en" lang="en">Offline is an operating principle.</span><span class="lang lang-fr" lang="fr">Le hors ligne est un principe de fonctionnement.</span></h3><p class=""><span class="lang lang-de" lang="de">Lokale Funktionen benötigen keine öffentliche Internetverbindung. Ein lokales Netzwerk kann Sensoren und Hardware verbinden. Optionale externe Kommunikation ist ein separater, netzabhängiger Funktionsbereich.</span><span class="lang lang-en" lang="en">Local functions do not require a public internet connection. A local network can connect sensors and hardware. Optional external communication is a separate, network-dependent function.</span><span class="lang lang-fr" lang="fr">Les fonctions locales ne nécessitent pas de connexion Internet publique. Un réseau local peut relier capteurs et matériel. Les communications externes optionnelles constituent une fonction distincte dépendante du réseau.</span></p></div><div class="intro-side"><h3><span class="lang lang-de" lang="de">Modelle sind erweiterbar.</span><span class="lang lang-en" lang="en">Models are extensible.</span><span class="lang lang-fr" lang="fr">Les modèles sont extensibles.</span></h3><p class=""><span class="lang lang-de" lang="de">Lokale Sprach- und Visionmodelle ergänzen die Runtime. Generative Modellantworten sind nicht mit deterministischer Ausführung gleichzusetzen. Leistungsfähigere lokale Modelle sind ein Entwicklungsziel.</span><span class="lang lang-en" lang="en">Local language and vision models complement the runtime. Generative model outputs are not equivalent to deterministic execution. More capable local models are a development objective.</span><span class="lang lang-fr" lang="fr">Les modèles locaux de langage et de vision complètent le moteur. Les réponses génératives ne sont pas synonymes d’exécution déterministe. Des modèles locaux plus puissants constituent un objectif de développement.</span></p></div></div><div class="detail-links"><a class="btn secondary" href="engineering.html"><span class="lang lang-de" lang="de">Engineering entdecken</span><span class="lang lang-en" lang="en">Explore engineering</span><span class="lang lang-fr" lang="fr">Découvrir l’ingénierie</span><span aria-hidden="true" class="arrow">↗</span></a></div></div></section>
+<section class="section soft phone-reference" id="telefonie"><div class="wrap"><div class="intro-grid"><div>
+<div class="eyebrow"><span class="rule"></span><span class="lang lang-de" lang="de">Entwicklungsreferenz / Kommunikation</span><span class="lang lang-en" lang="en">Engineering reference / Communications</span><span class="lang lang-fr" lang="fr">Référence de développement / Communication</span></div>
+<h2><span class="lang lang-de" lang="de">Mit lokaler KI telefonieren.</span><span class="lang lang-en" lang="en">Talk to locally running AI.</span><span class="lang lang-fr" lang="fr">Téléphoner à une IA locale.</span></h2>
+<p><span class="lang lang-de" lang="de">Für AriNet entstand eine bidirektionale Sprachbrücke für direkte Telegram-Anrufe. Die eigene Integration verbindet Telethon mit den nativen ntgcalls-Bindings und erschliesst den Audiopfad in beide Richtungen – ohne einen zusätzlichen Cloud-KI-Dienst.</span><span class="lang lang-en" lang="en">AriNet led to the development of a bidirectional voice bridge for direct Telegram calls. Our integration connects Telethon with the native ntgcalls bindings, enabling audio in both directions without an additional cloud AI service.</span><span class="lang lang-fr" lang="fr">Le développement d’AriNet a donné naissance à une passerelle vocale bidirectionnelle pour les appels directs Telegram. Notre intégration relie Telethon aux interfaces natives de ntgcalls et permet un flux audio dans les deux sens, sans service d’IA cloud supplémentaire.</span></p>
+<p><span class="lang lang-de" lang="de">Die Sprachverarbeitung erfolgt lokal: Sprache empfangen, transkribieren, verarbeiten und synthetisierte Sprache zurückgeben. Für die Telegram-Verbindung selbst ist eine Internetverbindung erforderlich; der Offline-Kern bleibt davon getrennt.</span><span class="lang lang-en" lang="en">Speech is processed locally: receive, transcribe, process and return synthesised audio. Telegram connectivity itself requires internet access and remains separate from the offline core.</span><span class="lang lang-fr" lang="fr">Le traitement vocal est local : réception, transcription, traitement et restitution de la parole synthétisée. La connexion Telegram nécessite Internet et reste distincte du noyau hors ligne.</span></p>
+<span class="state"><span class="lang lang-de" lang="de">Veröffentlichter Proof of Concept · AGPL-3.0</span><span class="lang lang-en" lang="en">Published proof of concept · AGPL-3.0</span><span class="lang lang-fr" lang="fr">Preuve de concept publiée · AGPL-3.0</span></span>
+<div class="detail-links"><a class="btn secondary" href="https://github.com/TxPKev/p2p-offline-ai-telegram-bridge" target="_blank" rel="noopener noreferrer"><span class="lang lang-de" lang="de">Quellcode auf GitHub</span><span class="lang lang-en" lang="en">Source code on GitHub</span><span class="lang lang-fr" lang="fr">Code source sur GitHub</span><span aria-hidden="true" class="arrow">↗</span></a></div>
+</div><div class="voice-map" aria-label="Voice bridge architecture">
+<div class="voice-stage"><span class="mono">01 / IN</span><div><strong>Telegram · Telethon</strong><p><span class="lang lang-de" lang="de">Externe Signalisierung und Anrufverbindung</span><span class="lang lang-en" lang="en">External signalling and call connection</span><span class="lang lang-fr" lang="fr">Signalisation externe et connexion d’appel</span></p></div></div>
+<div class="voice-stage"><span class="mono">02 / I/O</span><div><strong>ntgcalls · PCM</strong><p><span class="lang lang-de" lang="de">Bidirektionaler Audiotransport · 48 kHz / 10 ms Audioframes</span><span class="lang lang-en" lang="en">Bidirectional audio transport · 48 kHz / 10 ms audio frames</span><span class="lang lang-fr" lang="fr">Transport audio bidirectionnel · 48 kHz / trames audio de 10 ms</span></p></div></div>
+<div class="voice-stage"><span class="mono">03 / AI</span><div><strong>Whisper → Runtime → XTTS</strong><p><span class="lang lang-de" lang="de">Lokale Erkennung, Verarbeitung und Sprachausgabe</span><span class="lang lang-en" lang="en">Local recognition, processing and speech synthesis</span><span class="lang lang-fr" lang="fr">Reconnaissance, traitement et synthèse vocale locaux</span></p></div></div>
+<div class="voice-stage"><span class="mono">04 / OUT</span><div><strong><span class="lang lang-de" lang="de">Sprachantwort</span><span class="lang lang-en" lang="en">Spoken response</span><span class="lang lang-fr" lang="fr">Réponse vocale</span></strong><p><span class="lang lang-de" lang="de">Rückgabe über die bestehende Anrufverbindung</span><span class="lang lang-en" lang="en">Returned via the existing call connection</span><span class="lang lang-fr" lang="fr">Retour par la connexion d’appel existante</span></p></div></div>
+<p class="voice-note"><span class="lang lang-de" lang="de">10 ms bezeichnet die Audioframe-Dauer, nicht die gesamte Antwortlatenz. Der Quellcode dokumentiert die separate Sprachbrücke, nicht den vollständigen AriNet-Kern.</span><span class="lang lang-en" lang="en">10 ms is the audio frame duration, not end-to-end response latency. The source documents the separate voice bridge, not the full AriNet core.</span><span class="lang lang-fr" lang="fr">10 ms désigne la durée d’une trame audio, non la latence totale de réponse. Le code documente la passerelle vocale séparée, pas l’intégralité du noyau AriNet.</span></p></div></div></div></section>
 
-<body data-lang="de">
-
-<header>
-  <div class="container">
-    <div class="brand">NOVAMIND STUDIO</div>
-    <nav>
-      <div class="lang-switch" role="group" aria-label="Language">
-        <button type="button" data-lang-btn="de" aria-label="Deutsch">DE</button>
-        <span class="sep">|</span>
-        <button type="button" data-lang-btn="en" aria-label="English">EN</button>
-        <span class="sep">|</span>
-        <button type="button" data-lang-btn="fr" aria-label="Français">FR</button>
-      </div>
-      <a class="contact-link" href="#kontakt">
-        <span class="lang lang-de">Kontakt</span><span class="lang lang-en">Contact</span><span class="lang lang-fr">Contact</span>
-      </a>
-    </nav>
-  </div>
-</header>
-
-<section class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-overlay"></div>
-  <div class="container hero-inner">
-
-    <div class="mono hero-label">
-      <span class="lang lang-de">NIEDERGÖSGEN · KANTON SOLOTHURN · SCHWEIZ · 2026</span><span class="lang lang-en">NIEDERGÖSGEN · CANTON SOLOTHURN · SWITZERLAND · 2026</span><span class="lang lang-fr">NIEDERGÖSGEN · CANTON DE SOLEURE · SUISSE · 2026</span>
-    </div>
-
-    <h1>
-      <span class="lang lang-de">KI und Sicherheit, die lokal läuft.</span><span class="lang lang-en">AI and security that runs locally.</span><span class="lang lang-fr">L'IA et la sécurité, en local.</span>
-    </h1>
-
-    <div class="hero-subhead">
-      <span class="lang lang-de">Ohne Cloud. Ohne Kompromiss.</span><span class="lang lang-en">No cloud. No compromise.</span><span class="lang lang-fr">Sans cloud. Sans compromis.</span>
-    </div>
-
-    <p class="hero-lead lang lang-de">NovaMind Studio entwickelt Offline-KI und hardware-nahe Integritätsarchitektur. Gebaut nach industriellen Präzisionsstandards. Für Umgebungen, in denen Datenhoheit, Verlässlichkeit und Auditierbarkeit nicht verhandelbar sind.</p>
-    <p class="hero-lead lang lang-en">NovaMind Studio builds offline AI and hardware-level integrity architecture. Engineered to industrial precision standards. For environments where data sovereignty, reliability, and auditability are non-negotiable.</p>
-    <p class="hero-lead lang lang-fr">NovaMind Studio conçoit de l'IA offline et une architecture d'intégrité au niveau matériel. Construite selon des standards de précision industrielle. Pour des environnements où la souveraineté des données, la fiabilité et l'auditabilité ne sont pas négociables.</p>
-
-    <a class="cta" href="mailto:ki27@ik.me">
-      <span class="lang lang-de">Gespräch anfragen</span><span class="lang lang-en">Request a conversation</span><span class="lang lang-fr">Demander un entretien</span>
-    </a>
-
-    <div class="hero-status">
-      <span class="status-item">
-        <span class="lang lang-de">Finanzierungsrunde offen (2026)</span><span class="lang lang-en">Funding round open (2026)</span><span class="lang lang-fr">Tour de financement ouvert (2026)</span>
-      </span>
-      <span class="status-item">
-        <span class="lang lang-de">Guardian — Patent pending (CH)</span><span class="lang lang-en">Guardian — Patent pending (CH)</span><span class="lang lang-fr">Guardian — Brevet en instance (CH)</span>
-      </span>
-    </div>
-
-  </div>
-</section>
-
-<section class="block" id="produkte">
-  <div class="container">
-    <div class="mono section-label">
-      <span class="lang lang-de">PRODUKTE</span><span class="lang lang-en">PRODUCTS</span><span class="lang lang-fr">PRODUITS</span>
-    </div>
-    <h2 class="section-title">
-      <span class="lang lang-de">Zwei Systeme. Ein Prinzip.</span><span class="lang lang-en">Two systems. One principle.</span><span class="lang lang-fr">Deux systèmes. Un principe.</span>
-    </h2>
-
-    <div class="product">
-      <div class="product-id">PRODUKT 01</div>
-      <div class="product-body">
-        <h3>Guardian</h3>
-        <p class="lang lang-de">Hardware-Integritäts- und Authentifizierungs-Framework. Ausgelegt für die Lizenzierung an Hersteller vernetzter Geräte.</p>
-        <p class="lang lang-en">Hardware integrity and authentication framework. Designed for licensing to manufacturers of connected devices.</p>
-        <p class="lang lang-fr">Cadre d'intégrité et d'authentification matérielle. Conçu pour la licence aux fabricants d'appareils connectés.</p>
-      </div>
-      <div class="product-status">
-        <span class="lang lang-de">Patent pending (CH)</span><span class="lang lang-en">Patent pending (CH)</span><span class="lang lang-fr">Brevet en instance (CH)</span>
-      </div>
-    </div>
-
-    <div class="product">
-      <div class="product-id">PRODUKT 02</div>
-      <div class="product-body">
-        <h3>AriNet</h3>
-        <p class="lang lang-de">Offline-KI-Laufzeitumgebung mit lokaler Sprachverarbeitung, regelbasierter Kontrolllogik und Echtzeit-Telefonie. Kompetenznachweis für die Guardian-Architektur.</p>
-        <p class="lang lang-en">Offline AI runtime with local speech processing, rule-based control logic, and real-time telephony. Proof of capability for the Guardian architecture.</p>
-        <p class="lang lang-fr">Environnement d'exécution d'IA offline avec traitement vocal local, logique de contrôle basée sur des règles, et téléphonie en temps réel. Preuve de compétence pour l'architecture Guardian.</p>
-      </div>
-      <div class="product-status">
-        <span class="lang lang-de">In Entwicklung</span><span class="lang lang-en">In development</span><span class="lang lang-fr">En développement</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="prinzipien">
-  <div class="container">
-    <div class="mono section-label">
-      <span class="lang lang-de">PRINZIPIEN</span><span class="lang lang-en">PRINCIPLES</span><span class="lang lang-fr">PRINCIPES</span>
-    </div>
-    <h2 class="section-title">
-      <span class="lang lang-de">Wonach wir bauen.</span><span class="lang lang-en">What we build by.</span><span class="lang lang-fr">Nos principes directeurs.</span>
-    </h2>
-
-    <div class="principles">
-      <div class="principle">
-        <div class="principle-num">01</div>
-        <div class="principle-text">
-          <span class="lang lang-de">Lokale Ausführung vor Cloud-Abhängigkeit.</span><span class="lang lang-en">Local execution over cloud dependency.</span><span class="lang lang-fr">Exécution locale plutôt que dépendance au cloud.</span>
-        </div>
-      </div>
-      <div class="principle">
-        <div class="principle-num">02</div>
-        <div class="principle-text">
-          <span class="lang lang-de">Auditierbarkeit vor Geschwindigkeit.</span><span class="lang lang-en">Auditability over speed.</span><span class="lang lang-fr">Auditabilité plutôt que vitesse.</span>
-        </div>
-      </div>
-      <div class="principle">
-        <div class="principle-num">03</div>
-        <div class="principle-text">
-          <span class="lang lang-de">Präzision vor Flexibilität.</span><span class="lang lang-en">Precision over flexibility.</span><span class="lang lang-fr">Précision plutôt que flexibilité.</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="studio">
-  <div class="container">
-    <div class="mono section-label">STUDIO</div>
-    <div class="studio-text">
-      <p class="lang lang-de">NovaMind Studio wurde von Kevin Kachramanow gegründet. 25 Jahre Erfahrung in CNC-Präzisionstechnik, übertragen auf Software-Architektur. Der Anspruch: Systeme bauen, die messbar, auditierbar und vollständig lokal sind.</p>
-      <p class="lang lang-en">NovaMind Studio was founded by Kevin Kachramanow. 25 years of CNC precision engineering, applied to software architecture. The ambition: to build systems that are measurable, auditable, and fully local.</p>
-      <p class="lang lang-fr">NovaMind Studio a été fondé par Kevin Kachramanow. 25 ans d'expérience en ingénierie CNC de précision, appliqués à l'architecture logicielle. L'ambition : construire des systèmes mesurables, auditables, entièrement locaux.</p>
-
-      <p>Swiss Innovation Challenge 2026.</p>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="kontakt">
-  <div class="container">
-    <div class="mono section-label">
-      <span class="lang lang-de">KONTAKT</span><span class="lang lang-en">CONTACT</span><span class="lang lang-fr">CONTACT</span>
-    </div>
-    <div class="contact-grid">
-      <div class="contact-lead">
-        <span class="lang lang-de">Für Partnerschaften, Lizenzierung oder Investment:</span><span class="lang lang-en">For partnerships, licensing, or investment:</span><span class="lang lang-fr">Pour des partenariats, des licences ou des investissements :</span>
-      </div>
-      <div class="contact-info">
-        <span class="lang lang-de">E-Mail: <a href="mailto:ki27@ik.me">ki27@ik.me</a><br>Ort: Niedergösgen, Kanton Solothurn, Schweiz</span>
-        <span class="lang lang-en">Email: <a href="mailto:ki27@ik.me">ki27@ik.me</a><br>Location: Niedergösgen, Canton Solothurn, Switzerland</span>
-        <span class="lang lang-fr">E-mail : <a href="mailto:ki27@ik.me">ki27@ik.me</a><br>Lieu : Niedergösgen, Canton de Soleure, Suisse</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="container">
-    <div>© 2026 NovaMind Studio</div>
-    <div><a href="mailto:ki27@ik.me">ki27@ik.me</a></div>
-  </div>
-</footer>
-
+<section class="section" id="engineering-referenzen"><div class="wrap"><div class="section-head"><div><div class="eyebrow"><span class="rule"></span><span class="lang lang-de" lang="de">Engineering / NovaFly</span><span class="lang lang-en" lang="en">Engineering / NovaFly</span><span class="lang lang-fr" lang="fr">Ingénierie / NovaFly</span></div><h2><span class="lang lang-de" lang="de">Software auf realer Hardware.</span><span class="lang lang-en" lang="en">Software on real hardware.</span><span class="lang lang-fr" lang="fr">Le logiciel sur du matériel réel.</span></h2></div><p><span class="lang lang-de" lang="de">NovaFly ist ein eigenständig entwickeltes Lua-Framework zur Bedienung und Konfiguration von Flugsteuerungssystemen direkt am RC-Sender. Es erschliesst die verfügbaren Einstellmenüs, ermöglicht den Zugriff auf Systemparameter und verbindet deren Konfiguration mit der Telemetrie in einer einheitlichen Bedienumgebung für unterschiedliche Sender und Displayformate.</span><span class="lang lang-en" lang="en">NovaFly is an independently developed Lua framework for operating and configuring flight control systems directly from the RC transmitter. It provides access to the available settings menus and system parameters, combining configuration and telemetry in a consistent operating environment across different transmitters and display formats.</span><span class="lang lang-fr" lang="fr">NovaFly est un framework Lua développé en interne pour piloter la configuration des systèmes de contrôle de vol directement depuis l’émetteur RC. Il donne accès aux menus de réglage disponibles et aux paramètres du système, en réunissant configuration et télémétrie dans un environnement cohérent adapté à différents émetteurs et formats d’écran.</span></p></div><div class="reference-gallery"><figure class="reference-photo"><a href="assets/rc-nexus-tx.webp" data-photo="true" aria-label="RC-Sender mit gelber NovaFly Nexus-Oberfläche"><img src="assets/rc-nexus-tx.webp" alt="RC-Sender mit gelber NovaFly Nexus-Oberfläche" width="960" height="1280" loading="lazy" decoding="async"/></a><figcaption><span class="lang lang-de" lang="de">Nexus · Lua-Framework</span><span class="lang lang-en" lang="en">Nexus · Lua framework</span><span class="lang lang-fr" lang="fr">Nexus · framework Lua</span></figcaption></figure><figure class="reference-photo"><a href="assets/rc-nexus-gx.webp" data-photo="true" aria-label="RC-Sender mit cyanfarbener NovaFly Nexus-Oberfläche"><img src="assets/rc-nexus-gx.webp" alt="RC-Sender mit cyanfarbener NovaFly Nexus-Oberfläche" width="960" height="1280" loading="lazy" decoding="async"/></a><figcaption><span class="lang lang-de" lang="de">Nexus · Kompaktformat</span><span class="lang lang-en" lang="en">Nexus · compact format</span><span class="lang lang-fr" lang="fr">Nexus · format compact</span></figcaption></figure><figure class="reference-photo"><a href="assets/rc-nexus-pair.webp" data-photo="true" aria-label="Zwei RC-Sender mit NovaFly-Oberflächen"><img src="assets/rc-nexus-pair.webp" alt="Zwei RC-Sender mit NovaFly-Oberflächen" width="1280" height="960" loading="lazy" decoding="async"/></a><figcaption><span class="lang lang-de" lang="de">Ein Framework · zwei Formate</span><span class="lang lang-en" lang="en">One framework · two formats</span><span class="lang lang-fr" lang="fr">Un framework · deux formats</span></figcaption></figure><figure class="reference-photo"><a href="assets/rc-rf007-x18.webp" data-photo="true" aria-label="FrSky X18 mit NovaFly RF007-Oberfläche"><img src="assets/rc-rf007-x18.webp" alt="FrSky X18 mit NovaFly RF007-Oberfläche" width="960" height="1280" loading="lazy" decoding="async"/></a><figcaption><span class="lang lang-de" lang="de">RF007 · ETHOS / X18</span><span class="lang lang-en" lang="en">RF007 · ETHOS / X18</span><span class="lang lang-fr" lang="fr">RF007 · ETHOS / X18</span></figcaption></figure></div><div class="reference-summary"><a class="btn secondary" href="engineering.html#embedded"><span class="lang lang-de" lang="de">Engineering im Detail</span><span class="lang lang-en" lang="en">Explore engineering</span><span class="lang lang-fr" lang="fr">Découvrir l’ingénierie</span><span aria-hidden="true" class="arrow">↗</span></a></div></div></section><section class="section soft" id="edge-hardware"><div class="wrap"><div class="section-head"><div><div class="eyebrow"><span class="rule"></span>EDGE COMPUTING / SENSORIK</div><h2><span class="lang lang-de" lang="de">Die Schnittstelle ist entscheidend. Nicht der Preis des Sensors.</span><span class="lang lang-en" lang="en">The interface matters. Not the price of the sensor.</span><span class="lang lang-fr" lang="fr">L’interface compte, pas le prix du capteur.</span></h2></div><p><span class="lang lang-de" lang="de">Ob ein Sensor drei Dollar oder drei Millionen kostet: Das Architekturprinzip bleibt gleich. AriNet sieht eine gemeinsame Eingabe- und Ausgabepipeline mit gerätespezifischen Adaptern vor. Sensorfusion, lokale Verarbeitung und definierte Ausführung sind Integrationsaufgaben; Kompatibilität, Genauigkeit und Sicherheitsanforderungen müssen je Anwendung validiert werden.</span><span class="lang lang-en" lang="en">Whether a sensor costs three dollars or three million, the architectural principle remains the same. AriNet defines a common input and output pipeline with device-specific adapters. Sensor fusion, local processing and defined execution are integration tasks; compatibility, accuracy and safety requirements must be validated for each application.</span><span class="lang lang-fr" lang="fr">Qu’un capteur coûte trois dollars ou trois millions, le principe architectural reste le même. AriNet prévoit une chaîne commune d’entrée et de sortie avec des adaptateurs propres aux appareils. La fusion de capteurs, le traitement local et l’exécution définie sont des tâches d’intégration ; la compatibilité, la précision et les exigences de sécurité doivent être validées pour chaque application.</span></p></div><div class="reference-gallery edge-originals"><figure class="reference-photo"><a data-photo="true" href="assets/edge-jetson.webp" aria-label="NVIDIA Jetson Orin Nano · Edge-Plattform"><img src="assets/edge-jetson.webp" alt="NVIDIA Jetson Orin Nano · Edge-Plattform" width="1280" height="960" loading="lazy" decoding="async"/></a><figcaption><span class="lang lang-de" lang="de">NVIDIA Jetson Orin Nano · Edge-Plattform</span><span class="lang lang-en" lang="en">NVIDIA Jetson Orin Nano · edge platform</span><span class="lang lang-fr" lang="fr">NVIDIA Jetson Orin Nano · plateforme edge</span></figcaption></figure><figure class="reference-photo"><a data-photo="true" href="assets/edge-sensors.webp" aria-label="Kameras, Distanz- und weitere Sensoren · Entwicklungskomponenten"><img src="assets/edge-sensors.webp" alt="Kameras, Distanz- und weitere Sensoren · Entwicklungskomponenten" width="960" height="1280" loading="lazy" decoding="async"/></a><figcaption><span class="lang lang-de" lang="de">Kameras, Distanz- und weitere Sensoren · Entwicklungskomponenten</span><span class="lang lang-en" lang="en">Cameras, distance and other sensors · development components</span><span class="lang lang-fr" lang="fr">Caméras, capteurs de distance et autres · composants de développement</span></figcaption></figure><figure class="reference-photo"><a data-photo="true" href="assets/edge-mcu.webp" aria-label="Arduino Nano ESP32 und ESP32-Entwicklungsboards"><img src="assets/edge-mcu.webp" alt="Arduino Nano ESP32 und ESP32-Entwicklungsboards" width="1280" height="960" loading="lazy" decoding="async"/></a><figcaption><span class="lang lang-de" lang="de">Arduino Nano ESP32 und ESP32-Entwicklungsboards</span><span class="lang lang-en" lang="en">Arduino Nano ESP32 and ESP32 development boards</span><span class="lang lang-fr" lang="fr">Arduino Nano ESP32 et cartes de développement ESP32</span></figcaption></figure></div><p class="photo-note"><span class="lang lang-de" lang="de">Originalaufnahmen aus der Entwicklung: Edge-Rechner, Mikrocontroller, Sensorik und eigenständige Touch-Bedienoberflächen. Die Bilder dokumentieren den Aufbau und die Benutzeroberflächen, nicht eine vollständig aktive Sensorfusion.</span><span class="lang lang-en" lang="en">Original development photographs: edge computer, microcontrollers, sensors and dedicated touch interfaces. The images document the setup and interfaces, not fully operational sensor fusion.</span><span class="lang lang-fr" lang="fr">Photos originales du développement : ordinateur edge, microcontrôleurs, capteurs et interfaces tactiles dédiées. Les images documentent le montage et les interfaces, non une fusion de capteurs pleinement opérationnelle.</span></p><div class="detail-links"><a class="btn secondary" href="engineering.html#edge-hardware"><span class="lang lang-de" lang="de">Edge Engineering im Detail</span><span class="lang lang-en" lang="en">Explore edge engineering</span><span class="lang lang-fr" lang="fr">Découvrir l’ingénierie edge</span><span class="arrow" aria-hidden="true">↗</span></a></div></div></section><section class="section soft" id="guardian"><div class="wrap guard-grid"><div class="guard-copy"><div class="eyebrow"><span class="index">04</span><span class="rule"></span><span class="lang lang-de" lang="de">Guardian / Hardware-Integrität</span><span class="lang lang-en" lang="en">Guardian / Hardware integrity</span><span class="lang lang-fr" lang="fr">Guardian / Intégrité matérielle</span></div><h2><span class="lang lang-de" lang="de">Integrität als eigene Technologie.</span><span class="lang lang-en" lang="en">Integrity as its own technology.</span><span class="lang lang-fr" lang="fr">L’intégrité comme technologie à part entière.</span></h2><p class=""><span class="lang lang-de" lang="de">Guardian ist ein eigenständiges Hardware-Integritäts- und Authentifizierungs-Framework von NovaMind Studio, ausgelegt für die Lizenzierung an Hersteller vernetzter Geräte.</span><span class="lang lang-en" lang="en">Guardian is NovaMind Studio’s independent hardware integrity and authentication framework, designed for licensing to manufacturers of connected devices.</span><span class="lang lang-fr" lang="fr">Guardian est une technologie indépendante de NovaMind Studio pour l’intégrité et l’authentification matérielles, conçue pour être licenciée aux fabricants d’appareils connectés.</span></p><p class=""><span class="lang lang-de" lang="de">AriNet und Guardian verfolgen dasselbe Grundprinzip: lokale Kontrolle und nachvollziehbare technische Zustände. Eine Integration ist eine Entwicklungsperspektive.</span><span class="lang lang-en" lang="en">AriNet and Guardian share the same principle: local control and traceable technical states. Integration is a development prospect.</span><span class="lang lang-fr" lang="fr">AriNet et Guardian partagent le même principe : contrôle local et états techniques traçables. Une intégration constitue une perspective de développement.</span></p><span class="state"><span class="lang lang-de" lang="de">CH · Schutzrechtsanmeldungen</span><span class="lang lang-en" lang="en">CH · IP filings</span><span class="lang lang-fr" lang="fr">CH · Demandes de protection</span></span><div class="detail-links"><a class="btn secondary" href="guardian.html"><span class="lang lang-de" lang="de">Guardian im Detail</span><span class="lang lang-en" lang="en">Explore Guardian</span><span class="lang lang-fr" lang="fr">Découvrir Guardian</span><span aria-hidden="true" class="arrow">↗</span></a></div></div><figure class="guardian-visual"><svg aria-label="Guardian conceptual hardware symbol" role="img" viewbox="0 0 320 250"><g fill="none" stroke="#627a84" stroke-width="1.2"><rect height="170" rx="3" width="240" x="40" y="35"></rect><rect height="144" rx="2" width="214" x="53" y="48"></rect><path d="M53 90H98V70H127M53 148H98V166H127M193 70H222V90H267M193 166H222V148H267"></path><path d="M85 35V17M112 35V17M139 35V17M166 35V17M193 35V17M220 35V17M247 35V17M85 205V222M112 205V222M139 205V222M166 205V222M193 205V222M220 205V222M247 205V222"></path></g><path d="M160 72 202 90V123Q202 156 160 177Q118 156 118 123V90Z" fill="#112b32" stroke="#7bdddf" stroke-width="1.7"></path><path d="M142 124 155 137 180 111" fill="none" stroke="#9ce1dc" stroke-width="3"></path><text fill="#a3b9c1" font-family="monospace" font-size="10" letter-spacing="2" text-anchor="middle" x="160" y="194">GUARDIAN</text></svg><figcaption class="figure-label"><span>GUARDIAN</span><span><span class="lang lang-de" lang="de">Symbolische Darstellung</span><span class="lang lang-en" lang="en">Conceptual illustration</span><span class="lang lang-fr" lang="fr">Illustration symbolique</span></span></figcaption></figure></div></section>
+<section class="section" id="vision"><div class="wrap"><div class="road-grid"><div><div class="eyebrow"><span class="index">05</span><span class="rule"></span><span class="lang lang-de" lang="de">Entwicklungsperspektive</span><span class="lang lang-en" lang="en">Development outlook</span><span class="lang lang-fr" lang="fr">Perspectives de développement</span></div><h2><span class="lang lang-de" lang="de">Vom Desktop zur eingebetteten Architektur.</span><span class="lang lang-en" lang="en">From desktop to embedded architecture.</span><span class="lang lang-fr" lang="fr">Du poste de travail à l’architecture embarquée.</span></h2><p class=""><span class="lang lang-de" lang="de">Heute steht der Entwicklungsprototyp auf dem Rechner. Der nächste Entwicklungspfad führt über lokale Edge-Systeme und anwendungsspezifische Embedded-Integration. Eine kompakte Chip-Architektur ist das langfristige Zielbild – kein bereits realisiertes Produkt.</span><span class="lang lang-en" lang="en">Today, the development prototype runs on a computer. The development path leads through local edge systems and application-specific embedded integration. A compact chip architecture is the long-term vision, not an existing product.</span><span class="lang lang-fr" lang="fr">Aujourd’hui, le prototype fonctionne sur un ordinateur. Le développement passe par des systèmes edge locaux et une intégration embarquée adaptée. Une architecture compacte sur puce est la vision à long terme, et non un produit existant.</span></p><p class=""><span class="lang lang-de" lang="de">Gesucht werden Entwicklungspartner für technische Validierung, Recheninfrastruktur und anwendungsspezifische Industrialisierung.</span><span class="lang lang-en" lang="en">We seek development partners for technical validation, computing infrastructure and application-specific industrialisation.</span><span class="lang lang-fr" lang="fr">Nous recherchons des partenaires de développement pour la validation technique, l’infrastructure de calcul et l’industrialisation adaptée aux applications.</span></p></div><figure class="chip-figure"><svg aria-labelledby="chip-title" class="chip-art" role="img" viewbox="0 0 600 405"><title id="chip-title">TRIO – conceptual exploded view</title><defs><lineargradient id="metal" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#343b41"></stop><stop offset="1" stop-color="#11161a"></stop></lineargradient><lineargradient id="glass" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#15373d"></stop><stop offset="1" stop-color="#0a1316"></stop></lineargradient><pattern height="12" id="micro" patternunits="userSpaceOnUse" width="12"><path d="M0 0H12V12" fill="none" stroke="#3b7079" stroke-opacity=".21"></path></pattern></defs><g transform="translate(300 0)"><g opacity=".7" stroke="#38565f" stroke-dasharray="3 7"><path d="M-180 93V280M0 17V205M180 93V280M0 169V357"></path></g><g class="chip-layer" style="--shift:0px"><path d="M-180 93 0 17 180 93 0 169Z" fill="url(#glass)" stroke="#45c7d7" stroke-width="1.5"></path><path d="M-180 93 0 169 180 93V104L0 180-180 104Z" fill="#123b43" stroke="#31858e"></path><path d="M-146 93 0 32 146 93 0 155Z" fill="url(#micro)" stroke="#347782"></path><g fill="#0b1c21" stroke="#65d1df" stroke-width="1.5"><path d="M0 51V68L-58 92M0 68 58 92M-58 92-98 110M-58 92-19 110M58 92 19 110M58 92 98 110" fill="none"></path><circle cx="0" cy="51" r="5"></circle><circle cx="-58" cy="92" r="5"></circle><circle cx="58" cy="92" r="5"></circle><circle cx="-98" cy="110" r="4"></circle><circle cx="-19" cy="110" r="4"></circle><circle cx="19" cy="110" r="4"></circle><circle cx="98" cy="110" r="4"></circle></g></g><g transform="translate(0 65)"><path d="M-180 93 0 17 180 93 0 169Z" fill="#1b2025" stroke="#d2b478" stroke-width="1.3"></path><path d="M-180 93 0 169 180 93V104L0 180-180 104Z" fill="#4b3a21" stroke="#8e754d"></path><path d="M-145 93 0 32 145 93 0 154Z" fill="url(#micro)" stroke="#886f48"></path><g fill="none" stroke="#d2b478" stroke-width="2"><path d="M-62 71-86 81-62 91M-62 100-86 110-62 120M62 71 86 81 62 91M62 100 86 110 62 120M-40 76 25 103M-20 67 45 94M-40 94 15 117"></path></g></g><g transform="translate(0 130)"><path d="M-180 93 0 17 180 93 0 169Z" fill="#152729" stroke="#77b49c" stroke-width="1.3"></path><path d="M-180 93 0 169 180 93V104L0 180-180 104Z" fill="#203b32" stroke="#527b69"></path><path d="M-145 93 0 32 145 93 0 154Z" fill="url(#micro)" stroke="#527b69"></path><g fill="none" stroke="#7fcbb0" stroke-width="1.5"><path d="M-95 85-25 55 45 85-25 115ZM-25 55V115M-95 85H45M-5 126 72 94M15 135 92 103"></path></g></g><g transform="translate(0 201)"><path d="M-180 93 0 17 180 93 0 169Z" fill="url(#metal)" stroke="#829098" stroke-width="1.5"></path><path d="M-180 93 0 169 180 93V109L0 185-180 109Z" fill="#171c20" stroke="#58666e"></path><path d="M-76 93 0 61 76 93 0 125Z" fill="#080e12" stroke="#849ca7" stroke-width="1.5"></path><path d="M-57 93 0 69 57 93 0 117Z" fill="#122d34" stroke="#46b9c8"></path><text fill="#e1edf0" font-size="15" font-weight="600" letter-spacing="3" text-anchor="middle" x="0" y="98">ARI</text><g opacity=".85" stroke="#c7a56e" stroke-width="2"><path d="M-160 101.4l-12 5"></path><path d="M-143 108.6l-12 5"></path><path d="M-126 115.8l-12 5"></path><path d="M-109 123.0l-12 5"></path><path d="M-92 130.2l-12 5"></path><path d="M-75 137.3l-12 5"></path><path d="M-58 144.5l-12 5"></path><path d="M-41 151.7l-12 5"></path><path d="M-24 158.9l-12 5"></path></g></g></g><g fill="#a6bac2" font-family="monospace" font-size="10"><path d="M480 93H540" stroke="#45c7d7"></path><text fill="#45c7d7" x="543" y="96">BT</text><path d="M480 158H540" stroke="#d2b478"></path><text fill="#d2b478" x="543" y="161">JSON</text><path d="M480 223H540" stroke="#77b49c"></path><text fill="#77b49c" x="543" y="226">CODE</text><path d="M480 294H540" stroke="#8098a0"></path><text x="543" y="297">EDGE</text></g></svg><figcaption class="figure-label"><span><span class="lang lang-de" lang="de">TRIO / Explosionsdarstellung</span><span class="lang lang-en" lang="en">TRIO / Exploded view</span><span class="lang lang-fr" lang="fr">TRIO / Vue éclatée</span></span><span><span class="lang lang-de" lang="de">Zielbild · Konzept</span><span class="lang lang-en" lang="en">Target vision · Concept</span><span class="lang lang-fr" lang="fr">Vision cible · Concept</span></span></figcaption></figure></div><div class="roadmap"><div class="road-step"><span class="mono">01</span><h3><span class="lang lang-de" lang="de">Desktop</span><span class="lang lang-en" lang="en">Desktop</span><span class="lang lang-fr" lang="fr">Desktop</span></h3><span class="state"><span class="lang lang-de" lang="de">Prototyp vorhanden</span><span class="lang lang-en" lang="en">Prototype exists</span><span class="lang lang-fr" lang="fr">Prototype existant</span></span></div><div class="road-step"><span class="mono">02</span><h3><span class="lang lang-de" lang="de">Edge Computing</span><span class="lang lang-en" lang="en">Edge Computing</span><span class="lang lang-fr" lang="fr">Edge Computing</span></h3><span class="state"><span class="lang lang-de" lang="de">Teilintegration erprobt</span><span class="lang lang-en" lang="en">Partial integration explored</span><span class="lang lang-fr" lang="fr">Intégration partielle expérimentée</span></span></div><div class="road-step"><span class="mono">03</span><h3><span class="lang lang-de" lang="de">Embedded</span><span class="lang lang-en" lang="en">Embedded</span><span class="lang lang-fr" lang="fr">Embarqué</span></h3><span class="state"><span class="lang lang-de" lang="de">In Entwicklung</span><span class="lang lang-en" lang="en">In development</span><span class="lang lang-fr" lang="fr">En développement</span></span></div><div class="road-step"><span class="mono">04</span><h3><span class="lang lang-de" lang="de">Chip-Architektur</span><span class="lang lang-en" lang="en">Chip architecture</span><span class="lang lang-fr" lang="fr">Architecture sur puce</span></h3><span class="state"><span class="lang lang-de" lang="de">Langfristiges Zielbild</span><span class="lang lang-en" lang="en">Long-term vision</span><span class="lang lang-fr" lang="fr">Vision à long terme</span></span></div></div></div></section>
+<section class="section soft" id="prinzipien"><div class="wrap"><div class="eyebrow"><span class="index">06</span><span class="rule"></span><span class="lang lang-de" lang="de">Prinzipien</span><span class="lang lang-en" lang="en">Principles</span><span class="lang lang-fr" lang="fr">Principes</span></div><h2><span class="lang lang-de" lang="de">Wonach wir bauen.</span><span class="lang lang-en" lang="en">What we build by.</span><span class="lang lang-fr" lang="fr">Nos principes directeurs.</span></h2><div class="principles"><div class="principle"><span class="mono">01</span><h3><span class="lang lang-de" lang="de">Stabilität</span><span class="lang lang-en" lang="en">Stability</span><span class="lang lang-fr" lang="fr">Stabilité</span></h3><p class=""><span class="lang lang-de" lang="de">Verlässliche Zustände vor zusätzlicher Funktionalität.</span><span class="lang lang-en" lang="en">Reliable states before additional functionality.</span><span class="lang lang-fr" lang="fr">Des états fiables avant de nouvelles fonctions.</span></p></div><div class="principle"><span class="mono">02</span><h3><span class="lang lang-de" lang="de">Determinismus</span><span class="lang lang-en" lang="en">Determinism</span><span class="lang lang-fr" lang="fr">Déterminisme</span></h3><p class=""><span class="lang lang-de" lang="de">Reproduzierbare Ausführung definierter Abläufe bei gleichen Bedingungen.</span><span class="lang lang-en" lang="en">Reproducible execution of defined processes under identical conditions.</span><span class="lang lang-fr" lang="fr">Exécution reproductible des processus définis dans les mêmes conditions.</span></p></div><div class="principle"><span class="mono">03</span><h3><span class="lang lang-de" lang="de">Offline-Integrität</span><span class="lang lang-en" lang="en">Offline integrity</span><span class="lang lang-fr" lang="fr">Intégrité hors ligne</span></h3><p class=""><span class="lang lang-de" lang="de">Lokaler Kernbetrieb ohne öffentliche Internetverbindung.</span><span class="lang lang-en" lang="en">Local core operation without a public internet connection.</span><span class="lang lang-fr" lang="fr">Fonctionnement local du noyau sans connexion Internet publique.</span></p></div><div class="principle"><span class="mono">04</span><h3><span class="lang lang-de" lang="de">Nachvollziehbarkeit</span><span class="lang lang-en" lang="en">Traceability</span><span class="lang lang-fr" lang="fr">Traçabilité</span></h3><p class=""><span class="lang lang-de" lang="de">Sichtbare Komponenten, definierte Konfiguration und prüfbare Zustände.</span><span class="lang lang-en" lang="en">Visible components, defined configuration and inspectable states.</span><span class="lang lang-fr" lang="fr">Composants visibles, configuration définie et états vérifiables.</span></p></div><div class="principle"><span class="mono">05</span><h3><span class="lang lang-de" lang="de">Performance</span><span class="lang lang-en" lang="en">Performance</span><span class="lang lang-fr" lang="fr">Performance</span></h3><p class=""><span class="lang lang-de" lang="de">Geschwindigkeit nach Stabilität, Kontrolle und Integrität.</span><span class="lang lang-en" lang="en">Speed after stability, control and integrity.</span><span class="lang lang-fr" lang="fr">La vitesse après la stabilité, le contrôle et l’intégrité.</span></p></div></div><p class="flow-note"><span class="lang lang-de" lang="de">Entwicklungsprinzipien, keine pauschale Sicherheitsgarantie. Unabhängige technische Validierung und anwendungsbezogene Zertifizierung werden angestrebt.</span><span class="lang lang-en" lang="en">Engineering principles, not a blanket security guarantee. Independent technical validation and application-specific certification are objectives.</span><span class="lang lang-fr" lang="fr">Principes de développement, et non garantie générale de sécurité. Une validation indépendante et une certification adaptée sont des objectifs.</span></p></div></section>
+<section class="section" id="studio"><div class="wrap"><div class="eyebrow"><span class="index">07</span><span class="rule"></span><span class="lang lang-de" lang="de">Studio / Gründer</span><span class="lang lang-en" lang="en">Studio / Founder</span><span class="lang lang-fr" lang="fr">Studio / Fondateur</span></div><div class="studio-grid"><div><div class="studio-number">25</div><div class="studio-stat"><span class="lang lang-de" lang="de">Jahre industrielle Erfahrung</span><span class="lang lang-en" lang="en">Years of industrial experience</span><span class="lang lang-fr" lang="fr">Années d’expérience industrielle</span></div><figure class="reference-photo reference-hall"><a href="assets/studio-halle-full.webp" data-photo="true" aria-label="Frühere industrielle Fertigungshalle"><img src="assets/studio-halle-full.webp" alt="Frühere industrielle Fertigungshalle" width="2000" height="1333" loading="lazy" decoding="async"/></a><figcaption><span class="lang lang-de" lang="de">Meine frühere eigene Produktion · Archivaufnahme</span><span class="lang lang-en" lang="en">My former manufacturing business · archive photograph</span><span class="lang lang-fr" lang="fr">Mon ancienne entreprise de production · photo d’archive</span></figcaption></figure></div><div class="studio-copy"><h2><span class="lang lang-de" lang="de">Von der Präzisionsfertigung zur KI-Architektur.</span><span class="lang lang-en" lang="en">From precision manufacturing to AI architecture.</span><span class="lang lang-fr" lang="fr">De l’usinage de précision à l’architecture IA.</span></h2><p class="identity" style="margin-top:25px"><span class="lang lang-de" lang="de">Kevin Kachramanow · Gründer und Entwickler</span><span class="lang lang-en" lang="en">Kevin Kachramanow · Founder and developer</span><span class="lang lang-fr" lang="fr">Kevin Kachramanow · Fondateur et développeur</span></p><p class=""><span class="lang lang-de" lang="de">Aus meiner früheren eigenen Produktion und 25 Jahren industrieller Praxis bringe ich Erfahrung in CNC-Präzisionstechnik, Konstruktion, Prototypenbau und Automatisierung in die Softwareentwicklung ein. Diese Denkweise ist die Grundlage von NovaMind Studio: Technik verstehen, Zustände messen, Abläufe kontrollieren und Ergebnisse nachvollziehbar machen.</span><span class="lang lang-en" lang="en">I bring experience from my former manufacturing business and 25 years of industrial practice in precision CNC engineering, design, prototyping and automation to software development. This mindset underpins NovaMind Studio: understand technology, measure states, control processes and make results traceable.</span><span class="lang lang-fr" lang="fr">Mon ancienne entreprise de production et 25 ans de pratique industrielle en usinage CNC de précision, conception, prototypage et automatisation nourrissent mon travail de développement logiciel. Cette démarche fonde NovaMind Studio : comprendre la technique, mesurer les états, contrôler les processus et rendre les résultats traçables.</span></p><p style="color:#d2e1e5">Swiss Innovation Challenge 2026.</p><div class="detail-links"><a class="btn secondary" href="studio.html"><span class="lang lang-de" lang="de">Über den Entwickler</span><span class="lang lang-en" lang="en">About the developer</span><span class="lang lang-fr" lang="fr">À propos du développeur</span><span aria-hidden="true" class="arrow">↗</span></a></div></div></div></div></section>
+<section class="contact" id="kontakt"><div class="wrap contact-grid"><div><div class="eyebrow"><span class="index">08</span><span class="rule"></span><span class="lang lang-de" lang="de">Zusammenarbeit</span><span class="lang lang-en" lang="en">Collaboration</span><span class="lang lang-fr" lang="fr">Collaboration</span></div><h2><span class="lang lang-de" lang="de">Technologie gemeinsam validieren.</span><span class="lang lang-en" lang="en">Validate technology together.</span><span class="lang lang-fr" lang="fr">Validons la technologie ensemble.</span></h2><p class=""><span class="lang lang-de" lang="de">Für fachlichen Austausch, Entwicklungspartnerschaften, Lizenzierung und Investment.</span><span class="lang lang-en" lang="en">For technical exchange, development partnerships, licensing and investment.</span><span class="lang lang-fr" lang="fr">Pour les échanges techniques, les partenariats de développement, les licences et l’investissement.</span></p><div class="hero-actions"><a class="btn primary" href="mailto:ki27@ik.me"><span class="lang lang-de" lang="de">Kontakt aufnehmen</span><span class="lang lang-en" lang="en">Get in touch</span><span class="lang lang-fr" lang="fr">Nous contacter</span><span aria-hidden="true" class="arrow">↗</span></a></div></div><div class="contact-side"><span class="mono">NovaMind Studio · CH</span><br/><a class="email" href="mailto:ki27@ik.me">ki27@ik.me</a><p>Kevin Kachramanow<br/>Niedergösgen · <span class="lang lang-de" lang="de">Kanton Solothurn, Schweiz</span><span class="lang lang-en" lang="en">Canton of Solothurn, Switzerland</span><span class="lang lang-fr" lang="fr">Canton de Soleure, Suisse</span></p></div></div></section>
+</main><dialog class="photo-dialog" id="photo-dialog"><div class="photo-dialog-head"><button aria-label="Close image" type="button">×</button></div><img alt=""/></dialog><footer class="footer"><div class="wrap foot"><span>© 2026 NovaMind Studio</span><span><span class="lang lang-de" lang="de">Schweizer Entwicklung · Lokale Ausführung</span><span class="lang lang-en" lang="en">Swiss engineering · Local execution</span><span class="lang lang-fr" lang="fr">Ingénierie suisse · Exécution locale</span></span><a href="#top"><span class="lang lang-de" lang="de">Nach oben ↑</span><span class="lang lang-en" lang="en">Back to top ↑</span><span class="lang lang-fr" lang="fr">Retour en haut ↑</span></a></div></footer>
 <script>
-(function () {
-  var titles = {
-    de: 'NovaMind Studio — Offline-KI und Hardware-Integrität',
-    en: 'NovaMind Studio — Offline AI and Hardware Integrity',
-    fr: 'NovaMind Studio — IA offline et intégrité matérielle'
-  };
-  var descriptions = {
-    de: 'Swiss Deep-Tech Studio. Offline-KI und hardware-nahe Integritätsarchitektur. Niedergösgen, Schweiz.',
-    en: 'Swiss deep-tech studio. Offline AI and hardware-level integrity architecture. Niedergösgen, Switzerland.',
-    fr: "Studio suisse deep-tech. IA offline et architecture d'intégrité au niveau matériel. Niedergösgen, Suisse."
-  };
-  var SUPPORTED = ['de', 'en', 'fr'];
-
-  function setLang(l) {
-    if (SUPPORTED.indexOf(l) === -1) l = 'de';
-    document.documentElement.lang = l;
-    document.body.setAttribute('data-lang', l);
-    document.title = titles[l];
-    var meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute('content', descriptions[l]);
-    var buttons = document.querySelectorAll('[data-lang-btn]');
-    for (var i = 0; i < buttons.length; i++) {
-      if (buttons[i].getAttribute('data-lang-btn') === l) {
-        buttons[i].classList.add('active');
-      } else {
-        buttons[i].classList.remove('active');
-      }
-    }
-    try { localStorage.setItem('novamind-lang', l); } catch (e) {}
-  }
-
-  function detect() {
-    try {
-      var saved = localStorage.getItem('novamind-lang');
-      if (saved && SUPPORTED.indexOf(saved) !== -1) return saved;
-    } catch (e) {}
-    var browser = (navigator.language || 'de').slice(0, 2).toLowerCase();
-    return SUPPORTED.indexOf(browser) !== -1 ? browser : 'de';
-  }
-
-  setLang(detect());
-
-  var buttons = document.querySelectorAll('[data-lang-btn]');
-  for (var i = 0; i < buttons.length; i++) {
-    buttons[i].addEventListener('click', (function (btn) {
-      return function () { setLang(btn.getAttribute('data-lang-btn')); };
-    })(buttons[i]));
-  }
+(()=>{
+const langs=['de','en','fr'];const buttons=[...document.querySelectorAll('[data-lang-btn]')];
+const titles={de:'NovaMind Studio — AriNet & Guardian',en:'NovaMind Studio — AriNet & Guardian',fr:'NovaMind Studio — AriNet & Guardian'};
+const descriptions={de:'Schweizer Deep-Tech-Entwicklung: AriNet Offline-KI-Runtime, Edge Computing und Guardian Hardware-Integrität.',en:'Swiss deep-tech engineering: AriNet offline AI runtime, edge computing and Guardian hardware integrity.',fr:'Ingénierie deep-tech suisse : moteur IA hors ligne AriNet, edge computing et intégrité matérielle Guardian.'};
+function setLang(l){if(!langs.includes(l))l='de';document.documentElement.lang=l;document.body.dataset.lang=l;document.title=titles[l];document.querySelector('meta[name="description"]').content=descriptions[l];buttons.forEach(b=>{const on=b.dataset.langBtn===l;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});try{localStorage.setItem('novamind-lang',l)}catch{}document.querySelectorAll('a[href]').forEach(a=>{const raw=a.getAttribute('href');if(/^[a-z]+\.html(?:[?#]|$)/i.test(raw)){const u=new URL(raw,document.baseURI);u.searchParams.set('lang',l);a.setAttribute('href',raw.split(/[?#]/)[0]+u.search+u.hash)}});try{const u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u)}catch{}}
+let saved;try{saved=localStorage.getItem('novamind-lang')}catch{}const requested=new URLSearchParams(location.search).get('lang');if(langs.includes(requested))saved=requested;setLang(langs.includes(saved)?saved:(langs.includes((navigator.language||'de').slice(0,2).toLowerCase())?(navigator.language||'de').slice(0,2).toLowerCase():'de'));buttons.forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.langBtn)));
+const nav=document.querySelector('.main-nav'),toggle=document.querySelector('.nav-toggle');function closeNav(){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false')}toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeNav));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNav()});
+const tabs=[...document.querySelectorAll('[role=tab]')];function selectTab(i,focus=false){tabs.forEach((tab,j)=>{const active=i===j;tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;const panel=document.getElementById(tab.getAttribute('aria-controls'));panel.hidden=!active;panel.classList.toggle('fade-in',active)});if(focus)tabs[i].focus()}tabs.forEach((b,i)=>{b.addEventListener('click',()=>selectTab(i));b.addEventListener('keydown',e=>{let next=i;if(['ArrowRight','ArrowDown'].includes(e.key))next=(i+1)%tabs.length;else if(['ArrowLeft','ArrowUp'].includes(e.key))next=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=tabs.length-1;else return;e.preventDefault();selectTab(next,true)})});
+const choices=[...document.querySelectorAll('[data-check]')];choices.forEach(b=>b.addEventListener('click',()=>{const hold=b.dataset.check==='mismatch';choices.forEach(c=>c.setAttribute('aria-pressed',String(c===b)));document.getElementById('test-output').dataset.state=hold?'hold':'pass';document.getElementById('result-pass').hidden=hold;document.getElementById('result-hold').hidden=!hold}));
 })();
-</script>
-
-</body>
-</html>
+</script><script>
+(()=>{
+const lab=document.querySelector('[data-execution]');if(!lab)return;
+const command=lab.querySelector('#exec-command'),scenario=lab.querySelector('#exec-scenario'),out=lab.querySelector('#exec-result'),run=lab.querySelector('#exec-run'),reset=lab.querySelector('#exec-reset'),id=lab.querySelector('#exec-id'),steps=[...lab.querySelectorAll('[data-step]')];
+const txt={
+de:{idle:'BEREIT',pass:'OK',hold:'STOPP',skip:'—',pending:'Bereit zur Ausführung',pendingDetail:'Befehl und Zustand wählen, dann ausführen.',accepted:'Befehls-ID übernommen.',known:'Registrierte Lesefunktion gefunden.',unknown:'Keine registrierte Funktion.',refok:'Beispielreferenz stimmt überein.',refbad:'Beispielreferenz weicht ab.',accessok:'Lesezugriff ist freigegeben.',accessbad:'Lesezugriff ist nicht freigegeben.',status:'Beispielstatus gelesen und angezeigt.',doc:'Freigegebener Beispiel-Referenzeintrag gelesen und angezeigt.',stop:'Ausführung gestoppt',done:'Definierte Ausgabe ausgeführt',whyUnknown:'Unbekannter Befehl. Keine Funktion wurde ausgeführt.',whyRef:'Referenzabweichung. Keine Funktion wurde ausgeführt.',whyAccess:'Keine Freigabe. Keine Funktion wurde ausgeführt.',statusDone:'Der feste Beispieldatensatz wird angezeigt.',docDone:'Der feste Beispiel-Referenzeintrag wird angezeigt.'},
+en:{idle:'READY',pass:'OK',hold:'STOP',skip:'—',pending:'Ready to execute',pendingDetail:'Choose a command and state, then execute.',accepted:'Command ID accepted.',known:'Registered read function found.',unknown:'No registered function.',refok:'Sample reference matches.',refbad:'Sample reference differs.',accessok:'Read access is authorised.',accessbad:'Read access is not authorised.',status:'Sample status read and displayed.',doc:'Approved sample reference read and displayed.',stop:'Execution stopped',done:'Defined output executed',whyUnknown:'Unknown command. No function executed.',whyRef:'Reference mismatch. No function executed.',whyAccess:'No authorisation. No function executed.',statusDone:'The fixed sample record is displayed.',docDone:'The fixed sample reference is displayed.'},
+fr:{idle:'PRÊT',pass:'OK',hold:'ARRÊT',skip:'—',pending:'Prêt à exécuter',pendingDetail:'Choisir la commande et l’état, puis exécuter.',accepted:'Identifiant de commande accepté.',known:'Fonction de lecture enregistrée trouvée.',unknown:'Aucune fonction enregistrée.',refok:'La référence d’exemple correspond.',refbad:'La référence d’exemple diverge.',accessok:'L’accès en lecture est autorisé.',accessbad:'L’accès en lecture n’est pas autorisé.',status:'État d’exemple lu et affiché.',doc:'Référence d’exemple autorisée lue et affichée.',stop:'Exécution arrêtée',done:'Sortie définie exécutée',whyUnknown:'Commande inconnue. Aucune fonction exécutée.',whyRef:'Divergence de référence. Aucune fonction exécutée.',whyAccess:'Aucune autorisation. Aucune fonction exécutée.',statusDone:'Les données d’exemple fixes sont affichées.',docDone:'La référence d’exemple fixe est affichée.'}}
+const sample=Object.freeze({status:Object.freeze({source:'EXAMPLE',components:3,healthy:3}),reference:Object.freeze({source:'EXAMPLE',document:'REF-001',revision:'A',mode:'READ_ONLY'})});
+const config=Object.freeze({reference:'A',states:Object.freeze({ready:Object.freeze({reference:'A',authorised:true}),mismatch:Object.freeze({reference:'B',authorised:true}),denied:Object.freeze({reference:'A',authorised:false})})});
+const handlers=Object.freeze({SHOW_STATUS:()=>sample.status,OPEN_REFERENCE:()=>sample.reference});
+function decide(c,s){const trace=[['pass','accepted']];const halt=(reason)=>{while(trace.length<5)trace.push(['skip','']);return{trace,state:'hold',title:'stop',detail:reason,output:null}};if(!Object.hasOwn(handlers,c)){trace.push(['hold','unknown']);return halt('whyUnknown')}trace.push(['pass','known']);const state=config.states[s];if(!state||state.reference!==config.reference){trace.push(['hold','refbad']);return halt('whyRef')}trace.push(['pass','refok']);if(!state.authorised){trace.push(['hold','accessbad']);return halt('whyAccess')}trace.push(['pass','accessok']);const isStatus=c==='SHOW_STATUS';const output=handlers[c]();trace.push(['pass',isStatus?'status':'doc']);return{trace,state:'pass',title:'done',detail:isStatus?'statusDone':'docDone',output}}
+let result=null;
+function render(){const l=document.body.dataset.lang||'de',t=txt[l]||txt.de;[...lab.querySelectorAll('option')].forEach(o=>o.textContent=o.dataset[l]||o.dataset.de);id.textContent=`COMMAND = ${command.value}
+STATE = ${scenario.value.toUpperCase()}\nREFERENCE = ${config.states[scenario.value]?.reference||'UNKNOWN'} / EXPECTED A`;id.style.whiteSpace='pre-line';steps.forEach((el,i)=>{const [state,key]=result?result.trace[i]:['idle',''];el.dataset.state=state;el.querySelector('.step-state').textContent=t[state];el.querySelector('.step-info').textContent=t[key]||''});out.dataset.state=result?result.state:'idle';out.querySelector('.exec-result-title').textContent=t[result?result.title:'pending'];out.querySelector('p').textContent=t[result?result.detail:'pendingDetail'];out.querySelector('code').textContent=result?.output?JSON.stringify(result.output,null,2):''}
+run.addEventListener('click',()=>{result=decide(command.value,scenario.value);render()});reset.addEventListener('click',()=>{command.value='SHOW_STATUS';scenario.value='ready';result=null;render()});[command,scenario].forEach(el=>el.addEventListener('change',()=>{result=null;render()}));new MutationObserver(render).observe(document.body,{attributes:true,attributeFilter:['data-lang']});render();
+})();
+</script><script>(()=>{const d=document.getElementById("photo-dialog");if(!d||typeof d.showModal!=="function")return;const i=d.querySelector("img");document.querySelectorAll("[data-photo]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();i.src=a.getAttribute("href");i.alt=a.querySelector("img").alt;d.showModal()}));d.addEventListener("click",e=>{if(e.target===d)d.close()});d.querySelector("button").addEventListener("click",()=>d.close())})();</script></body></html>
